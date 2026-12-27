@@ -1076,7 +1076,7 @@
 })();
 
 </script>
-<script src="js/keepo-ruban.js?v=1" defer></script>
+<script src="js/keepo-ruban.js?v=2" defer></script>
 <script>
 /* Le téléphone du héro rejoue un passage en caisse : le code est lu, les
    points tombent, la récompense se débloque. Décor seulement. */
@@ -1118,265 +1118,187 @@
   /* ══════════════════════════════════════════════════════════════
      Mini-page d'accueil — la première seconde
 
-     Le panneau remplit l'écran moins une gouttière identique sur les
-     quatre côtés : c'est une seule valeur, posée en padding sur le voile,
-     et la carte s'étire pour occuper le reste. Aucun réglage par côté ne
-     peut donc diverger d'un écran à l'autre.
+     Le titre dit « vous ne savez pas lesquels » : la scène le montre. Trois
+     clients arrivent flous, sans nom, puis se dévoilent l'un après l'autre.
+     Le ruban du site noue la fiche, comme il noue le téléphone derrière.
 
-     Fond blanc, dégradé conservé : la couleur de la marque vit dans la
-     scène du haut, le texte respire sur du blanc. Sur un site sombre, un
-     panneau clair est ce qui arrête le regard.
+     Sur téléphone, la fenêtre remplit l'écran moins une gouttière identique
+     sur les quatre côtés (le padding du voile). La scène prend la place que
+     le texte lui laisse : c'est le décor qui cède, jamais le bouton.
 
-     Tout est en CSS. Pas une image à charger, pas un script d'animation :
-     la fenêtre s'affiche à la seconde même sur un téléphone en 3G, ce qui
-     est précisément la situation d'un clic publicitaire.
+     Aucune image à charger. Sans WebGL, le ruban manque et rien d'autre.
      ══════════════════════════════════════════════════════════════ */
   .kp-accueil{
     position:fixed; inset:0; z-index:9999; display:none;
-    align-items:stretch; justify-content:stretch;
-    /* La gouttière, une seule fois, pour les quatre côtés. */
-    padding:clamp(14px, 3.4vmin, 40px);
-    background:rgba(5,4,10,.74); backdrop-filter:blur(8px);
+    align-items:stretch; justify-content:center;
+    padding:14px; background:rgba(13,13,17,.66);
   }
-  .kp-accueil.on{ display:flex; animation:kp-fond .3s ease both }
-
+  .kp-accueil.on{ display:flex; animation:kp-fond .35s ease both }
   .kp-carte{
-    position:relative; box-sizing:border-box;
-    flex:1 1 auto; display:flex; flex-direction:column; overflow:hidden;
-    background:#fff; border-radius:clamp(18px, 2.6vmin, 30px);
-    box-shadow:0 40px 100px -24px rgba(0,0,0,.65);
-    animation:kp-monte .5s cubic-bezier(.16,1,.3,1) both;
-  }
-  /* La couleur n'occupe plus une bande : elle se pose SUR le blanc du
-     panneau et s'y dissout. Trois foyers ancrés en haut, avec une
-     décroissance assez longue pour qu'il n'existe aucune couture — à
-     mi-hauteur il ne reste qu'un souffle, plus bas rien du tout, et le
-     texte lit sur du blanc. Une seule surface, deux couches. */
-  .kp-carte::before{
-    content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-    background:
-      radial-gradient(78% 52% at 14% -6%,  rgba(123,91,214,.96) 0%, rgba(123,91,214,0) 72%),
-      radial-gradient(70% 46% at 94% 6%,   rgba(47,194,197,.88) 0%, rgba(47,194,197,0) 70%),
-      radial-gradient(130% 60% at 50% -14%,rgba(91,58,160,.62) 0%, rgba(91,58,160,0) 78%);
+    position:relative; flex:1 1 auto; min-width:0; display:flex; flex-direction:column;
+    overflow:hidden; background:#fff; border-radius:28px;
+    box-shadow:0 60px 120px -40px rgba(10,6,30,.7);
+    animation:kp-monte .7s var(--ease) both;
   }
 
-  /* ── La scène : le dégradé de la marque, et la carte qui se pose ── */
-  /* Elle ne porte plus de fond : ce n'est plus une bande de couleur, juste
-     la place que prend la carte. */
+  /* ── La scène ── */
   .kp-scene{
-    position:relative; z-index:1; flex:0 0 auto;
-    min-height:clamp(178px, 27vh, 330px);
-    display:flex; align-items:center; justify-content:center;
+    position:relative; flex:1 1 0; min-height:0; margin:8px 8px 0; border-radius:21px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; container-type:size;
+    background:
+      radial-gradient(90% 80% at 100% 0%, #D3F1EF 0%, rgba(211,241,239,0) 70%),
+      radial-gradient(90% 90% at 0% 100%, #DCD5F6 0%, rgba(220,213,246,0) 72%),
+      #F0EFFA;
   }
-  /* Un halo qui respire très lentement : l'image n'est jamais tout à fait
-     figée, sans jamais tirer l'œil hors du texte. */
-  .kp-scene::before{
-    content:""; position:absolute; inset:-40%; pointer-events:none;
-    background:radial-gradient(closest-side, rgba(255,255,255,.28), rgba(255,255,255,0) 70%);
-    animation:kp-souffle 9s ease-in-out infinite alternate;
+  .kp-scene .ruban{ z-index:0 }
+  .kp-scene .ruban.devant{ z-index:2 }
+  /* Tout est en em : une seule taille commande la fiche entière, et elle
+     suit la place réellement disponible dans la scène. */
+  .kp-fiche{
+    position:relative; z-index:1; font-size:14px; font-size:clamp(9px, min(4.1cqw, 5.3cqh), 22px);
+    width:17.4em; padding:1.05em 1.1em 1.35em; border-radius:1.45em; background:#fff;
+    box-shadow:0 .1em .3em rgba(22,16,48,.05), 0 2.6em 4.4em -2em rgba(38,24,92,.45);
+    animation:kp-pose .9s var(--ease) .12s both;
   }
-  /* ── La carte de fidélité ──
-     Toutes ses mesures sont en em : une seule taille de police la fait
-     grandir ou rétrécir d'un bloc, sans qu'aucune proportion ne bouge. */
-  .kp-fid{
-    box-sizing:border-box; position:relative;
-    /* La marge verticale absorbe le depassement de la rotation : la scene
-       ne peut plus etre trop courte pour la carte. */
-    margin:1.15em 0;
-    /* Une seule taille de police commande toutes les proportions de la
-       carte : elle suit la largeur du panneau, pas une valeur fixe. */
-    font-size:clamp(15px, 4.4vw, 26px);
-    width:17.7em; height:10.15em; padding:1.15em 1.23em; border-radius:1.23em;
-    background:linear-gradient(135deg,#8E6BE8 0%,#5E8BD8 52%,#3ED9DC 100%);
-    box-shadow:0 1.7em 3.4em -.9em rgba(24,10,60,.55), 0 0 0 .08em rgba(255,255,255,.34) inset;
-    transform:rotate(-7deg);
-    animation:kp-pose .78s cubic-bezier(.16,1,.3,1) .12s both;
+  .kp-fiche p{ margin:0; padding:0 0 .55em; font-size:1.02em; font-weight:650; letter-spacing:-.02em; color:var(--ink); line-height:1.3 }
+  .kp-client{ display:flex; align-items:center; gap:.72em; padding:.62em 0; border-top:1px solid #EFEFF5 }
+  .kp-rond{
+    position:relative; flex:none; width:2.35em; height:2.35em; border-radius:50%;
+    background:#E9E9F1; color:#8A8A9A; font-style:normal; font-weight:650; line-height:1;
   }
-  /* Le reflet qui traverse une fois : ce qui distingue un objet d'un
-     rectangle coloré. */
-  .kp-fid::after{
-    content:""; position:absolute; inset:0; border-radius:1.23em;
-    background:linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.34) 50%, rgba(255,255,255,0) 62%);
-    background-size:260% 100%; background-position:180% 0;
-    animation:kp-reflet 1.5s cubic-bezier(.4,0,.2,1) .8s both;
+  .kp-rond b,.kp-rond i{ position:absolute; inset:0; display:grid; place-items:center; border-radius:50%; font-style:normal; font-weight:650; font-size:.95em }
+  .kp-rond b{ color:#fff; background:var(--c); animation:kp-devoile .5s var(--ease) var(--t) both }
+  .kp-qui{ flex:1 1 auto; min-width:0; line-height:1.28; animation:kp-net .75s var(--ease) var(--t) both }
+  .kp-qui b{ display:block; font-size:.98em; font-weight:650; letter-spacing:-.015em; color:var(--ink) }
+  .kp-qui small{ display:block; font-size:.76em; color:var(--muted); white-space:nowrap }
+  .kp-etat{
+    flex:none; padding:.5em .8em; border-radius:99px; font-size:.72em; line-height:1; font-weight:650; font-style:normal;
+    white-space:nowrap; color:var(--acc-ink); background:var(--acc-soft);
+    animation:kp-pop .5s cubic-bezier(.34,1.5,.64,1) calc(var(--t) + .22s) both;
   }
-  .kp-fid b{
-    display:block; font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
-    font-size:1.15em; font-weight:800; letter-spacing:-.01em; color:#fff; line-height:1.1;
-  }
-  .kp-fid i{
-    display:block; margin-top:.3em; font-style:normal; font-size:.8em;
-    letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.72);
-  }
-  .kp-tampons{ position:absolute; left:1.23em; bottom:1.15em; display:flex; gap:.46em }
-  .kp-tampons s{
-    box-sizing:border-box; width:1.31em; height:1.31em; border-radius:50%;
-    text-decoration:none; border:.12em solid rgba(255,255,255,.5);
-  }
-  /* Cinq cases se remplissent l'une après l'autre : le geste du produit,
-     joué en une seconde. */
-  .kp-tampons s:nth-child(-n+5){
-    background:#fff; border-color:#fff; transform:scale(0);
-    animation:kp-pose-tampon .42s cubic-bezier(.34,1.56,.64,1) both;
-  }
-  .kp-tampons s:nth-child(1){ animation-delay:.62s }
-  .kp-tampons s:nth-child(2){ animation-delay:.73s }
-  .kp-tampons s:nth-child(3){ animation-delay:.84s }
-  .kp-tampons s:nth-child(4){ animation-delay:.95s }
-  .kp-tampons s:nth-child(5){ animation-delay:1.06s }
+  .kp-etat.neuf{ color:#0B6467; background:#DDF4F3 }
+  .kp-etat.agir{ color:#fff; background:var(--grad) }
 
-  /* ── Le texte, centré dans ce qui reste ── */
-  .kp-corps{
-    position:relative; z-index:1; flex:1 1 auto; display:flex; align-items:center;
-    overflow-y:auto;
-    padding:0 clamp(22px, 5vmin, 44px) clamp(22px, 4vmin, 40px);
-  }
-  /* Une largeur de lecture, même sur un très grand écran : une phrase de
-     mille pixels de long ne se lit pas. */
+  /* ── Le texte ── */
+  .kp-corps{ position:relative; flex:0 1 auto; min-height:0; overflow-y:auto; padding:24px 22px 20px }
   .kp-interieur{ width:100%; max-width:520px; margin:0 auto }
-
-  .kp-marque{
-    font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
-    font-size:15px; font-weight:700; letter-spacing:-.01em;
-    color:#0E8F99; margin:0 0 13px;
-  }
+  .kp-marque{ display:flex; align-items:center; gap:8px; margin:0 0 14px; font-size:15px; line-height:1; font-weight:700; letter-spacing:-.01em; color:var(--ink) }
+  .kp-marque img{ width:24px; height:24px }
   .kp-titre{
-    font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
-    font-size:clamp(30px, 8.2vw, 46px); line-height:1.06; font-weight:800;
-    letter-spacing:-1px; color:#12111a; margin:0 0 14px;
+    margin:0 0 12px; font-family:var(--font-d); font-size:clamp(28px, 8.6vw, 40px); line-height:1.05;
+    font-weight:600; letter-spacing:-.045em; color:var(--ink); text-wrap:balance;
   }
-  .kp-titre em{
-    font-style:normal;
-    background:linear-gradient(100deg,#5B3AA0,#0E8F99);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  .kp-texte{
-    font-size:clamp(15px, 4vw, 18px); line-height:1.58;
-    color:#5a5870; margin:0 0 20px;
-  }
-  /* Le prix est une ligne, pas un cartouche : un encadré de plus alourdit
-     sans rien ajouter. Le filet suffit à le détacher. */
-  .kp-prix{
-    display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
-    margin:0 0 20px; padding:0 0 18px; border-bottom:1px solid rgba(18,17,26,.10);
-  }
-  .kp-prix b{
-    font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
-    font-size:clamp(19px, .8vmin + 17px, 23px); font-weight:800; letter-spacing:-.3px;
-    background:linear-gradient(100deg,#5B3AA0,#0E8F99);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  .kp-prix span{ font-size:15px; color:#5f5d70 }
-
+  .kp-titre em{ font-style:normal; background:var(--grad-texte); -webkit-background-clip:text; background-clip:text; color:transparent }
+  .kp-texte{ margin:0 0 16px; font-size:16px; line-height:1.5; color:var(--muted); text-wrap:pretty }
+  .kp-prix{ margin:0 0 18px; font-size:14.5px; line-height:1.5; color:var(--muted) }
+  .kp-prix b{ display:block; font-size:16.5px; font-weight:650; letter-spacing:-.02em; color:var(--ink) }
   .kp-bouton{
-    position:relative; display:block; width:100%; box-sizing:border-box;
-    padding:clamp(15px, 1.7vmin, 20px) 20px; border:none;
-    border-radius:999px;
-    background:linear-gradient(135deg,#5A32A0,#3F63A4 52%,#1FA5A8);
-    color:#fff; font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
-    font-size:clamp(16px, .7vmin + 14px, 19px); font-weight:800; letter-spacing:-.2px;
-    cursor:pointer; box-shadow:0 12px 28px -10px rgba(91,58,160,.75);
-    transition:transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s ease;
+    display:block; width:100%; padding:18px 22px; border:0; border-radius:99px; cursor:pointer;
+    background:var(--grad); background-size:150% 150%; background-position:0 50%; color:#fff;
+    font-family:inherit; font-size:17px; line-height:1.2; font-weight:600; letter-spacing:-.01em;
+    box-shadow:0 18px 32px -16px rgba(75,69,166,.75);
+    transition:transform .35s var(--ease), background-position .5s var(--ease), box-shadow .35s var(--ease);
   }
-  .kp-bouton:hover{ transform:translateY(-2px); box-shadow:0 18px 34px -10px rgba(91,58,160,.9) }
-  .kp-bouton:active{ transform:translateY(0) }
-  .kp-bouton:focus-visible{ outline:2px solid #5B3AA0; outline-offset:3px }
-  .kp-second{
-    display:block; text-align:center; margin:13px 0 0;
-    font-size:15px; color:#5f5d70; text-decoration:none;
-  }
-  .kp-second u{ color:#0E8F99; text-underline-offset:3px }
-  .kp-second:hover u{ color:#12111a }
+  .kp-bouton:hover{ transform:translateY(-2px); background-position:100% 50%; box-shadow:0 24px 40px -16px rgba(75,69,166,.85) }
+  .kp-bouton:active{ transform:scale(.985) }
+  .kp-bouton:focus-visible{ outline:2px solid #8A84D2; outline-offset:3px; border-radius:99px }
+  .kp-second{ display:block; padding:13px 0 2px; text-align:center; font-size:15px; line-height:1.4; color:var(--muted) }
+  .kp-second u{ color:var(--acc); font-weight:550; text-decoration-thickness:1px; text-underline-offset:4px }
+  .kp-second:hover u{ color:var(--ink) }
 
   .kp-fermer{
-    position:absolute; top:clamp(12px, 1.6vmin, 20px); right:clamp(12px, 1.6vmin, 20px);
-    z-index:2; width:36px; height:36px;
-    display:flex; align-items:center; justify-content:center;
-    border:none; border-radius:50%; cursor:pointer; font-size:21px; line-height:1;
-    background:rgba(12,8,28,.30); color:rgba(255,255,255,.92);
-    backdrop-filter:blur(4px); transition:background .18s ease;
+    position:absolute; top:18px; right:18px; z-index:3; width:44px; height:44px; padding:0;
+    display:grid; place-items:center; border:0; border-radius:50%; cursor:pointer;
+    background:rgba(255,255,255,.92); color:var(--ink);
+    box-shadow:0 1px 2px rgba(22,16,48,.08), 0 8px 20px -8px rgba(38,24,92,.35);
+    transition:transform .35s var(--ease), background .2s ease;
   }
-  .kp-fermer:hover{ background:rgba(12,8,28,.52) }
-  .kp-fermer:focus-visible{ outline:2px solid #fff; outline-offset:2px }
+  .kp-fermer svg{ width:16px; height:16px; stroke:currentColor; stroke-width:2; stroke-linecap:round; fill:none }
+  .kp-fermer:hover{ background:#fff; transform:rotate(90deg) }
+  .kp-fermer:focus-visible{ border-radius:50% }
 
-  @keyframes kp-fond{ from{opacity:0} to{opacity:1} }
-  @keyframes kp-monte{ from{opacity:0; transform:translateY(22px) scale(.985)} to{opacity:1; transform:none} }
-  @keyframes kp-pose{
-    from{ opacity:0; transform:rotate(-14deg) translateY(1.6em) scale(.9) }
-    to  { opacity:1; transform:rotate(-7deg) translateY(0) scale(1) }
-  }
-  @keyframes kp-pose-tampon{ to{ transform:scale(1) } }
-  @keyframes kp-reflet{ from{background-position:180% 0} to{background-position:-80% 0} }
-  @keyframes kp-souffle{
-    from{ transform:translate3d(-6%,-4%,0) scale(1) }
-    to  { transform:translate3d(8%,6%,0) scale(1.14) }
-  }
+  @keyframes kp-fond{ from{opacity:0} }
+  @keyframes kp-monte{ from{opacity:0; transform:translateY(28px) scale(.975)} }
+  @keyframes kp-pose{ from{opacity:0; transform:translateY(2.2em) scale(.94)} }
+  @keyframes kp-devoile{ from{opacity:0; transform:scale(.4)} }
+  @keyframes kp-net{ from{filter:blur(.42em); opacity:.5} }
+  @keyframes kp-pop{ from{opacity:0; transform:scale(.6)} }
 
-  /* Grand écran : le texte à gauche, l'objet à droite. En colonne, la
-     fenêtre laissait deux tiers de vide autour d'un texte étroit. */
-  @media (min-width:960px) and (min-height:560px){
-    .kp-accueil{ align-items:center; justify-content:center }
-    .kp-carte{ flex-direction:row-reverse; flex:0 1 1180px; height:min(100%, 680px) }
-    .kp-carte::before{ background:
-      radial-gradient(70% 90% at 104% 4%, rgba(47,194,197,.80) 0%, rgba(47,194,197,0) 74%),
-      radial-gradient(64% 96% at 96% 104%, rgba(91,58,160,.86) 0%, rgba(91,58,160,0) 78%),
-      radial-gradient(40% 70% at 66% 50%, rgba(123,91,214,.20) 0%, rgba(123,91,214,0) 80%) }
-    .kp-scene{ flex:1 1 52%; min-height:0 }
-    .kp-fid{ font-size:clamp(20px, 1.9vw, 27px) }
-    .kp-corps{ flex:1 1 48%; padding:44px 20px 44px 64px }
-    .kp-interieur{ max-width:460px; margin:0 }
-    .kp-titre{ font-size:clamp(38px, 3.7vw, 52px); letter-spacing:-.045em; line-height:1.03; font-weight:600; margin-bottom:20px }
-    .kp-texte{ font-size:17.5px; margin-bottom:26px }
-    .kp-second{ text-align:left }
+  /* Tablette : une fenêtre posée au centre, pas un mur de blanc. */
+  @media (min-width:600px){
+    .kp-accueil{ align-items:center; padding:24px }
+    .kp-carte{ flex:0 1 540px; height:min(100%, 860px) }
+    .kp-corps{ padding:32px 40px 30px }
+    .kp-titre{ font-size:42px }
+  }
+  /* Ordinateur, et téléphone couché : le texte à gauche, la scène à droite. */
+  @media (min-width:900px), (min-width:600px) and (max-height:560px){
+    .kp-carte{ flex:0 1 1080px; height:min(100%, 620px); flex-direction:row-reverse; border-radius:32px }
+    .kp-scene{ flex:1 1 53%; margin:10px 10px 10px 0; border-radius:24px }
+    .kp-corps{ flex:1 1 47%; display:flex; padding:32px 44px 32px 56px }
+    .kp-interieur{ max-width:400px; margin:auto 0 }
+    .kp-marque{ margin-bottom:26px }
+    .kp-titre{ font-size:clamp(34px, 3.5vw, 48px); line-height:1.03; margin-bottom:18px }
+    .kp-texte{ font-size:17px; line-height:1.55; margin-bottom:22px }
+    .kp-prix{ margin-bottom:24px }
+    .kp-second{ padding-top:16px }
+    .kp-fermer{ top:22px; right:22px }
+  }
+  @media (min-width:900px) and (hover:hover){ .kp-accueil{ backdrop-filter:blur(10px); background:rgba(13,13,17,.5) } }
+  @media (max-height:560px) and (min-width:600px){
+    .kp-accueil{ padding:12px }
+    .kp-corps{ padding:20px 24px 18px 28px }
+    .kp-marque{ margin-bottom:12px } .kp-titre{ font-size:26px; margin-bottom:10px }
+    .kp-texte{ font-size:14.5px; margin-bottom:10px } .kp-prix{ margin-bottom:12px } .kp-bouton{ padding:14px 20px }
+  }
+  /* Petits téléphones : on resserre avant de retirer quoi que ce soit. */
+  @media (max-width:599px) and (max-height:740px){
+    .kp-corps{ padding:18px 20px 14px }
+    .kp-marque{ display:none }
+    .kp-titre{ font-size:clamp(25px, 7.6vw, 30px); margin-bottom:9px }
+    .kp-texte{ font-size:15px; line-height:1.45; margin-bottom:11px }
+    .kp-prix{ margin-bottom:13px; font-size:14px } .kp-prix b{ font-size:15.5px }
+    .kp-bouton{ padding:15px 20px; font-size:16px }
+    .kp-second{ padding-top:10px; font-size:14.5px }
+    .kp-fermer{ top:14px; right:14px; width:40px; height:40px }
+  }
+  @media (max-width:599px) and (max-height:540px){
+    .kp-scene{ display:none }
+    .kp-corps{ flex:1 1 auto; padding-top:24px }
+    .kp-titre{ padding-right:48px }
   }
   /* Le mouvement n'est pas une information : qui en a demandé moins voit
      la même scène, posée d'emblée. */
   @media (prefers-reduced-motion:reduce){
-    .kp-accueil.on,.kp-carte,.kp-fid,.kp-fid::after,.kp-scene::before{ animation:none }
-    .kp-tampons s:nth-child(-n+5){ animation:none; transform:none }
-    .kp-bouton{ transition:none }
-  }
-  /* Écrans courts : c'est le décor qui cède, jamais le bouton. Le seuil
-     est à 780 px parce qu'un portable de 1440x700 y tombe, et que le
-     bouton y sortait de l'écran. */
-  @media (max-height:780px){
-    .kp-scene{ min-height:0 }
-    .kp-fid{ font-size:clamp(12px, 3vw, 16px) }
-    .kp-texte{ margin-bottom:14px }
-    .kp-prix{ margin-bottom:14px; padding-bottom:12px }
+    .kp-accueil.on,.kp-carte,.kp-fiche,.kp-rond b,.kp-qui,.kp-etat{ animation:none }
+    .kp-bouton,.kp-fermer{ transition:none }
   }
 </style>
 
 <div class="kp-accueil" id="kpAccueil" role="dialog" aria-modal="true"
      aria-labelledby="kpTitre" aria-describedby="kpTexte">
   <div class="kp-carte">
-    <button type="button" class="kp-fermer" id="kpFermer" aria-label="Fermer">&times;</button>
+    <button type="button" class="kp-fermer" id="kpFermer" aria-label="Fermer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/></svg></button>
 
     <div class="kp-scene" aria-hidden="true">
-      <div class="kp-fid">
-        <b>Votre enseigne</b>
-        <i>Carte de fidélité</i>
-        <div class="kp-tampons"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div>
+      <canvas class="ruban" data-ruban="fiche" data-plan="arriere" data-ancre="#kpFiche" data-largeur=".15"></canvas>
+      <div class="kp-fiche" id="kpFiche">
+        <p>Vos clients</p>
+        <div class="kp-client" style="--t:1.1s;--c:#5A32A0"><span class="kp-rond"><i>?</i><b>C</b></span><span class="kp-qui"><b>Camille</b><small>10 visites</small></span><em class="kp-etat">Fidèle</em></div>
+        <div class="kp-client" style="--t:1.65s;--c:#178E93"><span class="kp-rond"><i>?</i><b>K</b></span><span class="kp-qui"><b>Karim</b><small>Première visite</small></span><em class="kp-etat neuf">Nouveau</em></div>
+        <div class="kp-client" style="--t:2.2s;--c:#3F63A4"><span class="kp-rond"><i>?</i><b>L</b></span><span class="kp-qui"><b>Léa</b><small>32 jours sans venir</small></span><em class="kp-etat agir">À relancer</em></div>
       </div>
+      <canvas class="ruban devant" data-ruban="fiche" data-plan="avant" data-ombre data-ancre="#kpFiche" data-largeur=".15"></canvas>
     </div>
 
     <div class="kp-corps">
       <div class="kp-interieur">
-        <p class="kp-marque">KEEPO</p>
+        <p class="kp-marque"><img src="img/logo.png" alt="" width="24" height="24">KEEPO</p>
         <h2 class="kp-titre" id="kpTitre">Vos clients reviennent.<br><em>Vous ne savez pas lesquels.</em></h2>
-        <p class="kp-texte" id="kpTexte">
-          La carte à tampons finit au fond d'un sac. KEEPO la met dans leur
-          téléphone — et vous dit enfin qui revient, qui décroche, et quand
-          les relancer.
-        </p>
-        <p class="kp-prix">
-          <b>14 jours gratuits</b>
-          <span>puis 24,90 €/mois · sans engagement</span>
-        </p>
+        <p class="kp-texte" id="kpTexte">KEEPO met votre carte de fidélité dans leur téléphone. Vous voyez enfin qui revient, qui décroche et qui relancer.</p>
+        <p class="kp-prix"><b>14 jours gratuits, sans carte bancaire</b>puis 24,90&nbsp;€/mois, sans engagement</p>
         <button type="button" class="kp-bouton" id="kpDecouvrir">Découvrir KEEPO</button>
-        <a class="kp-second" href="connexion.html?role=commercant&amp;tab=register">
-          ou <u>commencer l'essai maintenant</u>
-        </a>
+        <a class="kp-second" href="connexion.html?role=commercant&amp;tab=register">ou <u>commencer l'essai maintenant</u></a>
       </div>
     </div>
   </div>

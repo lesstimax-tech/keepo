@@ -12,6 +12,8 @@
    data-ruban : le tracé (voir TRACES)
      cadeau   s'enroule autour d'un objet posé au centre. Deux canvas :
               l'un derrière l'objet, l'autre devant
+     fiche    passe sous une fiche plus large que haute, fait le tour de
+              son bord droit et ressort au-dessus. Deux canvas aussi
      vague    traverse toute la largeur en ondulant
      noeud    une boucle autour d'un point, avec deux longs pans
      anse     la même boucle, pans presque horizontaux
@@ -56,6 +58,24 @@
       [  .70,  1.02, -.20,   .1, .6, .8,  1.1],
       [ 1.30,  1.22, -.30,  -.3, .5, .8,  1.1],
       [ 2.10,  1.70, -.30,   .0, .6, .8,  1.0]
+    ],
+    fiche: [
+      [-4.60, -1.02, -.10,   .1, .8, .6,  1.0],
+      [-3.40, -1.34,  .02,  -.1, .7, .7,  1.0],
+      [-2.20, -1.18,  .16,   .2, .5, .8,  1.0],
+      [-1.20, -1.24,  .30,  -.1, .5, .9,  1.0],
+      [ -.20, -1.16,  .42,   .1, .3, 1.,  1.0],
+      [  .74, -1.00,  .40,   .3, .2, .9,  1.0],
+      [ 1.36,  -.64,  .10,  1.0, .1, .3,  1.0],
+      [ 1.24,  -.16, -.36,   .6, .1,-.8,  1.0],
+      [  .50,   .32, -.50,  -.1, .1,-1.,  1.0],
+      [ -.50,   .80, -.42,  -.7, .2,-.6,  1.0],
+      [-1.02,  1.22, -.24,  -.9, .4, .3,  1.0],
+      [ -.52,  1.50, -.14,  -.2, .9, .4,  1.0],
+      [  .34,  1.36, -.16,   .2, .8, .5,  1.0],
+      [ 1.30,  1.30, -.20,   .0, .6, .8,  1.0],
+      [ 2.30,  1.66, -.20,  -.2, .6, .8,  1.0],
+      [ 3.40,  1.50, -.20,   .0, .6, .8,  1.0]
     ],
     vague: [
       [-3.4,  .10, -.2,   .2, .9, .4,  1.0],
