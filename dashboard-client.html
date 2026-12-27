@@ -712,8 +712,9 @@
            partage avec l'apercu du Studio Design Card cote commercant. */
 
     </style>
+    <link rel="stylesheet" href="css/espaces.css?v=1">
 </head>
-<body>
+<body class="esp esp-cli">
 
 <!-- ═══════════ SPLASH SCREEN ═══════════ -->
 <div id="splash">
@@ -772,6 +773,7 @@
                 <div class="stat-pill-val" id="stat-best-pts">—</div>
                 <div class="stat-pill-lbl">Best</div>
             </div>
+            <canvas class="ruban" data-ruban="vague" data-nuit aria-hidden="true"></canvas>
         </div>
 
         <div id="suite-inscription-zone"></div>
@@ -870,6 +872,7 @@
         <p class="view-sub">Gérez vos informations et préférences</p>
 
         <div class="profile-hero">
+            <canvas class="ruban" data-ruban="vague" data-nuit aria-hidden="true"></canvas>
             <div class="profile-avatar-big" id="profile-avatar-big" onclick="document.getElementById('client-avatar-input').click()" title="Modifier la photo de profil">U</div>
             <input type="file" id="client-avatar-input" accept="image/*" style="display:none;" onchange="handleClientAvatarSelect(event)">
             <div class="profile-name" id="profile-name-big">Utilisateur</div>
@@ -4021,6 +4024,7 @@ document.addEventListener('visibilitychange', () => {
 });
 </script>
 
-<script src="js/keepo-assistant.js" defer></script>
+<script src="js/keepo-assistant.js?v=2" defer></script>
+<script src="js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>

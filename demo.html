@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#16B8C4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -414,8 +414,9 @@
         }
     </style>
     <script src="/js/keepo-mesure.js" defer></script>
+<link rel="stylesheet" href="/css/nuit.css?v=1">
 </head>
-<body>
+<body class="n n-demo">
 
 <!-- sticky demo banner -->
 <div class="demo-banner">
@@ -429,11 +430,13 @@
 <!-- nav -->
 <nav class="demo-nav">
     <div class="nav-logo">
-        <span class="logo-k">K</span>eepo
-        <span class="demo-tag">DÉMO</span>
+        <img src="/img/logo.png" alt=""><span>KEEPO</span>
+        <span class="demo-tag">Démo</span>
     </div>
     <a href="connexion.html?role=commercant&amp;tab=register" class="nav-cta">Commencer gratis</a>
 </nav>
+
+<canvas class="ruban ruban-demo" data-ruban="vague" data-nuit data-largeur=".17" aria-hidden="true"></canvas>
 
 <!-- hero -->
 <section class="hero">
@@ -934,6 +937,7 @@
         if (hash === '#dashboard') document.querySelector('.demo-tab:nth-child(3)').click();
     });
 </script>
-<script src="js/keepo-assistant.js" defer></script>
+<script src="js/keepo-assistant.js?v=2" defer></script>
+<script src="/js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>

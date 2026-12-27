@@ -306,8 +306,9 @@ h2{font-size:17px;letter-spacing:-.02em;margin:0 0 4px;font-weight:600}
   .chiffre .n{font-size:23px}
 }
 </style>
+<link rel="stylesheet" href="css/espaces.css?v=1">
 </head>
-<body>
+<body class="esp esp-amb">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
@@ -348,6 +349,7 @@ h2{font-size:17px;letter-spacing:-.02em;margin:0 0 4px;font-weight:600}
 
   <div class="grille">
     <section class="carte code-carte" aria-labelledby="t-code">
+      <canvas class="ruban" data-ruban="vague" data-nuit aria-hidden="true"></canvas>
       <small id="t-code">Votre code ambassadeur</small>
       <div class="code" id="code">—</div>
       <div class="lien-court" id="lien">—</div>
@@ -1309,5 +1311,6 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && document
 
 charger().catch(() => erreur('Votre espace ne répond pas pour le moment. Réessayez dans un instant.', [{ texte: 'Réessayer', principal: true, faire: () => location.reload() }]));
 </script>
+<script src="js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>

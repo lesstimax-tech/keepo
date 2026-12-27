@@ -3188,6 +3188,9 @@ function renderMerchantPage({ card, rewards, description, merchantId }) {
   const initial = name.charAt(0).toUpperCase();
   const accent  = card.color || '#00e8cc';
   const rgb     = hexToRgb(accent);
+  // L'initiale s'écrit en blanc ou en noir selon la clarté de la couleur.
+  const [cr, cv, cb] = rgb.split(',').map(Number);
+  const encre   = (cr * 299 + cv * 587 + cb * 114) / 1000 > 150 ? '#0D0D11' : '#fff';
   const address = card.address || '';
   const rate    = parseFloat(card.points_per_euro) || 0.1;
   const rateLabel = rate >= 1
@@ -3196,7 +3199,7 @@ function renderMerchantPage({ card, rewards, description, merchantId }) {
 
   const rewardsHtml = rewards.length ? `
     <div class="section">
-      <p class="section-label">VOS RÉCOMPENSES</p>
+      <p class="section-label">Vos récompenses</p>
       <div class="rewards-list">
         ${rewards.map(r => `
           <div class="reward-row">
@@ -3230,133 +3233,136 @@ function renderMerchantPage({ card, rewards, description, merchantId }) {
   <meta property="og:title" content="${escH(name)} — Programme fidélité">
   <meta property="og:description" content="${escH(desc)}">
   <meta name="theme-color" content="${escH(accent)}">
-  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    :root { --a: ${accent}; --rgb: ${rgb}; }
+    /* La couleur du commerce passe toujours par ses trois nombres (rgb),
+       jamais par le texte brut saisi dans la base. */
+    :root { --a: rgb(${rgb}); --a-clair: color-mix(in oklab, rgb(${rgb}) 45%, #fff); --rgb: ${rgb};
+            --ease: cubic-bezier(.16,1,.3,1); }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { height: 100%; }
     body {
-      min-height: 100dvh; background: #080613; color: #f0eeff;
-      font-family: 'DM Sans', sans-serif;
+      position: relative; min-height: 100vh; min-height: 100dvh; background: #0D0D11; color: #fff; overflow-x: clip;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-feature-settings: 'cv02','cv03','cv04','cv11'; -webkit-font-smoothing: antialiased;
       display: flex; flex-direction: column; align-items: center;
     }
     body::before {
-      content: ''; position: fixed; inset: 0; z-index: 0;
-      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(${rgb},.20) 0%, transparent 65%);
-      pointer-events: none;
+      content: ''; position: absolute; inset: 0 0 auto; height: 900px; z-index: 0; pointer-events: none;
+      background: radial-gradient(620px 460px at 50% 210px, rgba(${rgb},.34), transparent 70%);
     }
-    .wrap {
-      position: relative; z-index: 1; width: 100%; max-width: 480px;
-      padding-bottom: 56px; display: flex; flex-direction: column; flex: 1;
-    }
-    /* top bar */
-    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 0; }
-    .logo { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 900; font-size: 19px;
-            color: var(--a); text-decoration: none; letter-spacing: -.5px; }
-    .member-link { font-size: 12px; color: rgba(240,238,255,.4); text-decoration: none; transition: color .2s; }
-    .member-link:hover { color: var(--a); }
-    /* hero */
-    .hero { padding: 40px 24px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .ruban { position: absolute; left: 0; top: 0; width: 100%; height: 560px; z-index: 0; pointer-events: none;
+             opacity: 0; transition: opacity 1.1s ease .15s; }
+    .ruban.ruban-pret { opacity: 1; }
+    .wrap { position: relative; z-index: 1; width: 100%; max-width: 520px; padding: 0 20px 40px;
+            display: flex; flex-direction: column; flex: 1; }
+    /* haut de page */
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0 0; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; font-size: 20px;
+            letter-spacing: -.035em; color: #fff; text-decoration: none; }
+    .logo img { display: block; object-fit: contain; }
+    .member-link { font-size: 14.5px; font-weight: 500; letter-spacing: -.012em; color: #fff; text-decoration: none;
+                   padding: 11px 17px; border-radius: 999px; background: rgba(38,37,48,.72);
+                   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: background .25s; }
+    .member-link:hover { background: rgba(62,61,76,.9); }
+    /* l'enseigne : l'initiale, prise dans la boucle du ruban */
+    .hero { padding: 84px 0 40px; display: flex; flex-direction: column; align-items: center; text-align: center; }
     .avatar {
-      width: 88px; height: 88px; border-radius: 26px; margin-bottom: 22px;
-      background: linear-gradient(135deg, rgba(${rgb},.22), rgba(${rgb},.07));
-      border: 2px solid rgba(${rgb},.35);
-      box-shadow: 0 0 44px rgba(${rgb},.22);
+      position: relative; width: 96px; height: 96px; border-radius: 50%; margin-bottom: 142px;
+      background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.34), transparent 58%), var(--a);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 26px 44px -18px rgba(0,0,0,.8);
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Cabinet Grotesk', sans-serif; font-weight: 900; font-size: 42px; color: var(--a);
+      font-weight: 600; font-size: 48px; letter-spacing: -.04em; line-height: 1; color: ${encre};
     }
-    .merchant-name {
-      font-family: 'Cabinet Grotesk', sans-serif; font-weight: 900; font-size: 30px;
-      line-height: 1.1; color: #fff; margin-bottom: 8px;
-    }
-    .merchant-addr { font-size: 13px; color: rgba(240,238,255,.4); margin-bottom: 18px; }
-    .merchant-addr i { font-size: 10px; margin-right: 4px; }
-    .merchant-desc { font-size: 14px; line-height: 1.75; color: rgba(240,238,255,.65); max-width: 360px; }
-    /* program banner */
-    .program-banner {
-      margin: 4px 16px 4px;
-      background: linear-gradient(135deg, rgba(${rgb},.10), rgba(${rgb},.04));
-      border: 1px solid rgba(${rgb},.2); border-radius: 18px; padding: 18px 20px;
-      display: flex; align-items: center; gap: 14px;
-    }
-    .program-icon {
-      width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
-      background: rgba(${rgb},.15); display: flex; align-items: center; justify-content: center;
-      font-size: 20px; color: var(--a);
-    }
-    .program-big { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 17px; color: #fff; }
-    .program-sub { font-size: 12px; color: rgba(240,238,255,.45); margin-top: 3px; }
-    .welcome-banner {
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, rgba(${rgb},.20), rgba(${rgb},.08));
-      border-color: rgba(${rgb},.45);
-    }
-    .welcome-eyebrow {
-      font-size: 11px; font-weight: 700; letter-spacing: .3px;
-      color: var(--a); margin-bottom: 3px;
-    }
-    /* section */
-    .section { padding: 20px 16px 4px; }
-    .section-label {
-      font-size: 10px; font-weight: 700; letter-spacing: 1px;
-      color: rgba(240,238,255,.35); margin-bottom: 12px; font-family: 'Cabinet Grotesk', sans-serif;
-    }
-    /* rewards */
-    .rewards-list { display: flex; flex-direction: column; gap: 8px; }
-    .reward-row {
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07);
-      border-radius: 14px; padding: 14px 16px;
-    }
-    .reward-name { font-weight: 600; font-size: 14px; color: #f0eeff; }
-    .reward-badge {
-      font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 13px;
-      color: var(--a); background: rgba(${rgb},.12); padding: 4px 10px; border-radius: 20px;
-    }
-    /* cta */
-    .cta { padding: 28px 16px 12px; display: flex; flex-direction: column; gap: 10px; }
-    .btn-join {
-      display: block; text-align: center; text-decoration: none;
-      background: var(--a); color: #060413;
-      font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 16px;
-      padding: 17px 24px; border-radius: 16px; transition: opacity .2s, transform .12s;
-    }
-    .btn-join:hover { opacity: .9; transform: translateY(-1px); }
-    .btn-join:active { opacity: .8; transform: none; }
-    .btn-member {
-      display: block; text-align: center; text-decoration: none;
-      font-size: 13px; color: rgba(240,238,255,.38); padding: 10px; transition: color .2s;
-    }
-    .btn-member:hover { color: rgba(240,238,255,.65); }
-    /* footer */
-    .footer { margin-top: auto; padding: 32px 0 0; text-align: center; }
-    .footer a { font-size: 12px; color: rgba(240,238,255,.18); text-decoration: none; transition: color .2s; }
-    .footer a span { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 900; }
-    .footer a:hover { color: var(--a); }
-    .footer-legal { margin-top: 14px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
-    .footer-legal a { font-size: 11px; color: rgba(240,238,255,.28); }
-    :focus-visible { outline: 2px solid var(--a); outline-offset: 2px; border-radius: 6px; }
-    a:focus:not(:focus-visible) { outline: none; }
-    ::selection { background: rgba(var(--rgb), 0.30); color: #fff; }
+    /* repère invisible : le ruban se noue autour de lui */
+    .noeud { position: absolute; left: 0; top: 40%; width: 100%; height: 100%; pointer-events: none; }
+    .merchant-name { font-weight: 600; font-size: clamp(44px, 12.4vw, 66px); letter-spacing: -.055em; line-height: .98;
+                     margin-bottom: 16px; text-wrap: balance; overflow-wrap: anywhere; }
+    .merchant-addr { font-size: 16px; letter-spacing: -.012em; color: rgba(255,255,255,.74); margin-bottom: 20px; }
+    .merchant-addr i { font-size: 13px; margin-right: 8px; color: var(--a-clair); }
+    .merchant-desc { font-size: 18px; line-height: 1.5; letter-spacing: -.016em; color: rgba(255,255,255,.84);
+                     max-width: 36ch; text-wrap: pretty; }
+    /* l'offre */
+    .offre { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .program-banner, .section { background: #17161F; border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
+    .program-banner { padding: 24px; display: flex; align-items: center; gap: 18px; }
+    .program-icon { width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0; background: rgba(${rgb},.2);
+                    display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--a-clair); }
+    .program-big { font-weight: 600; font-size: 21px; letter-spacing: -.035em; line-height: 1.18; text-wrap: balance; }
+    .program-sub { font-size: 15px; letter-spacing: -.01em; color: rgba(255,255,255,.72); margin-top: 5px; }
+    /* le cadeau : un vrai paquet, ruban compris */
+    .welcome-banner { position: relative; overflow: hidden; background: #fff; color: #0D0D11; padding: 26px 24px 26px 100px; box-shadow: none; }
+    .welcome-banner::before { content: ''; position: absolute; left: 38px; top: 0; bottom: 0; width: 26px;
+      background: linear-gradient(90deg, rgba(0,0,0,.16), transparent 26%, rgba(255,255,255,.26) 48%, transparent 72%, rgba(0,0,0,.16)),
+                  linear-gradient(180deg, #5A32A0, #3F63A4 52%, #1FA5A8); }
+    .welcome-banner .program-icon { position: absolute; left: 51px; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px;
+      background: #fff; color: #5A32A0; box-shadow: 0 8px 18px -6px rgba(20,16,50,.45); }
+    .welcome-eyebrow { font-size: 14.5px; font-weight: 500; letter-spacing: -.012em; color: #5C5C69; margin-bottom: 4px; }
+    .welcome-banner .program-big { font-size: 24px; }
+    /* récompenses */
+    .section { padding: 26px 24px 10px; }
+    .section-label { font-size: 21px; font-weight: 600; letter-spacing: -.035em; margin-bottom: 8px; }
+    .rewards-list { display: flex; flex-direction: column; }
+    .reward-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 0; }
+    .reward-row + .reward-row { border-top: 1px solid rgba(255,255,255,.1); }
+    .reward-name { font-weight: 500; font-size: 17px; letter-spacing: -.018em; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
+    .reward-badge { flex: none; font-weight: 600; font-size: 15px; letter-spacing: -.015em; font-variant-numeric: tabular-nums;
+                    color: #fff; background: rgba(${rgb},.26); padding: 8px 14px; border-radius: 999px; }
+    /* rejoindre */
+    .cta { padding: 28px 0 0; display: flex; flex-direction: column; gap: 6px; }
+    .btn-join { display: block; text-align: center; text-decoration: none; background: #fff; color: #0D0D11;
+                font-weight: 600; font-size: 18px; letter-spacing: -.018em; padding: 21px 28px; border-radius: 999px;
+                transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+    .btn-join i { color: #5A32A0; }
+    .btn-join:hover { transform: translateY(-2px); box-shadow: 0 24px 44px -20px rgba(255,255,255,.55); }
+    .btn-member { display: block; text-align: center; text-decoration: none; font-size: 15.5px; font-weight: 500;
+                  letter-spacing: -.012em; color: rgba(255,255,255,.78); padding: 14px; transition: color .2s; }
+    .btn-member:hover { color: #fff; }
+    .btn-join:active, .btn-member:active { transform: scale(.985); }
+    /* pied de page */
+    .footer { margin-top: auto; padding: 56px 0 0; text-align: center; }
+    .footer a { font-size: 14.5px; letter-spacing: -.01em; color: rgba(255,255,255,.7); text-decoration: none; transition: color .2s; }
+    .footer a span { font-weight: 700; letter-spacing: -.03em; color: #fff; }
+    .footer a:hover { color: #fff; }
+    .footer-legal { margin-top: 10px; display: flex; gap: 4px 22px; justify-content: center; flex-wrap: wrap; }
+    .footer-legal a { font-size: 13.5px; padding: 7px 0; }
+    :focus-visible { outline: 3px solid #5FD3D3; outline-offset: 3px; border-radius: 10px; }
+    .btn-join:focus-visible, .member-link:focus-visible { border-radius: 999px; }
+    ::selection { background: #5FD3D3; color: #0D0D11; }
     a { -webkit-tap-highlight-color: transparent; }
-    .btn-join:active, .btn-member:active { transform: translateY(1px) scale(0.99); }
+    @media (min-width: 960px) {
+      .ruban { height: 700px; -webkit-mask-image: linear-gradient(90deg, #000 54%, transparent 60%); mask-image: linear-gradient(90deg, #000 54%, transparent 60%); }
+      body::before { background: radial-gradient(720px 560px at 27% 300px, rgba(${rgb},.32), transparent 70%); }
+      .wrap { max-width: 1180px; padding: 0 40px 44px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,480px);
+              column-gap: 88px; grid-template-rows: auto auto 1fr auto; align-items: start; }
+      .topbar { grid-column: 1 / -1; padding-top: 30px; }
+      .hero { grid-column: 1; grid-row: 2; padding: 84px 0 0; }
+      .avatar { width: 116px; height: 116px; font-size: 58px; margin-bottom: 172px; }
+      .merchant-name { font-size: clamp(52px, 5.4vw, 78px); }
+      .merchant-desc { font-size: 19px; }
+      .offre { grid-column: 2; grid-row: 2 / span 2; padding-top: 84px; }
+      .cta { grid-column: 1; grid-row: 3; width: 100%; max-width: 400px; justify-self: center; padding-top: 34px; }
+      .footer { grid-column: 1 / -1; grid-row: 4; padding-top: 84px; }
+    }
+    @media (max-width: 380px) { .member-link { padding: 10px 14px; font-size: 14px; } .program-banner:not(.welcome-banner) { padding: 20px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
   </style>
 </head>
 <body>
+<canvas class="ruban" data-ruban="anse" data-nuit data-ombre data-largeur=".2" data-ancre="#enseigne" data-echelle="2.9" aria-hidden="true"></canvas>
 <div class="wrap">
   <div class="topbar">
-    <a href="/" class="logo">KEEPO</a>
+    <a href="/" class="logo"><img src="/img/logo.png" alt="" width="34" height="34">KEEPO</a>
     <a href="/dashboard-client" class="member-link"><i class="fa-solid fa-user"></i>&nbsp;Déjà membre</a>
   </div>
 
   <div class="hero">
-    <div class="avatar">${escH(initial)}</div>
+    <div class="avatar"><span class="noeud" id="enseigne" aria-hidden="true"></span>${escH(initial)}</div>
     <h1 class="merchant-name">${escH(name)}</h1>
     ${address ? `<p class="merchant-addr"><i class="fa-solid fa-location-dot"></i>${escH(address)}</p>` : ''}
     <p class="merchant-desc">${escH(desc)}</p>
   </div>
+  <div class="offre">
 ${welcomeHtml}
   <div class="program-banner">
     <div class="program-icon"><i class="fa-solid fa-star"></i></div>
@@ -3367,6 +3373,7 @@ ${welcomeHtml}
   </div>
 
   ${rewardsHtml}
+  </div>
 
   <div class="cta">
     <a href="/rejoindre?join=${escH(merchantId)}" class="btn-join">
@@ -3384,6 +3391,7 @@ ${welcomeHtml}
     </div>
   </div>
 </div>
+<script src="/js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>`;
 }
@@ -3391,9 +3399,15 @@ ${welcomeHtml}
 function notFoundPage() {
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
 <title>Page introuvable · KEEPO</title>
-<style>body{min-height:100vh;background:#080613;color:#f0eeff;font-family:sans-serif;
-display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;padding:24px;}
-h2{font-size:22px;}p{color:rgba(240,238,255,.5);font-size:14px;}a{color:#00e8cc;text-decoration:none;}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+background:radial-gradient(760px 560px at 0 100%,rgba(104,62,180,.42),transparent 68%),radial-gradient(760px 560px at 100% 0,rgba(31,165,168,.32),transparent 68%),#0D0D11;
+display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
+h2{font-size:clamp(38px,6vw,72px);font-weight:600;letter-spacing:-.052em;line-height:1;margin:0 0 18px;text-wrap:balance}
+p{color:rgba(255,255,255,.78);font-size:18px;line-height:1.5;max-width:32ch;margin:0 0 32px;text-wrap:balance}
+a{background:#fff;color:#0D0D11;text-decoration:none;font-weight:600;font-size:16.5px;letter-spacing:-.012em;padding:17px 28px;border-radius:999px}
+a:focus-visible{outline:3px solid #5FD3D3;outline-offset:3px}</style>
 </head><body>
 <h2>Page introuvable</h2>
 <p>Ce commerce n'a pas encore configuré sa page publique.</p>

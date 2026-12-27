@@ -1,0 +1,198 @@
+/* ════════════════════════════════════════════════════════════════
+   KEEPO — les portes d'entrée
+
+   Connexion, inscription au comptoir, nouveau mot de passe, validation
+   de l'e-mail, installation et page introuvable. Chargée après les styles
+   de chaque page : elle ne change que l'apparence, jamais un identifiant,
+   un état ou un script. Même palette et même ruban que l'accueil.
+   ════════════════════════════════════════════════════════════════ */
+.porte{
+  --ink:#0D0D11;--ink-2:#33333D;--muted:#5D5D68;--bg:#FFFFFF;
+  --line:#EAEAF0;--line-2:#D6D6E0;
+  --violet:#5A32A0;--teal:#1FA5A8;--teal-deep:#15757A;--acc:#4B45A6;
+  --grad:linear-gradient(135deg,#5A32A0 0%,#3F63A4 52%,#1FA5A8 100%);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--font-d:var(--font);--font-b:var(--font);
+  font-family:var(--font);font-feature-settings:'cv02','cv03','cv04','cv11';color:var(--ink);
+}
+.porte ::selection{background:#4B45A6;color:#fff}
+.ruban{position:absolute;pointer-events:none;opacity:0;transition:opacity 1s ease .1s}
+.ruban.ruban-pret{opacity:1}
+.porte button:focus-visible,.porte input:focus-visible,.porte a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* ── Champs et boutons, communs ─────────────────────────────── */
+.porte .form-group label,.porte-rejoindre label{font-size:15px;font-weight:600;letter-spacing:-.012em;text-transform:none;color:var(--ink);margin-bottom:8px}
+.porte .form-group input,.porte-rejoindre input{padding:16px 17px;font-size:16.5px;letter-spacing:-.01em;border:1px solid var(--line-2);border-radius:16px;background:#fff;
+  transition:border-color .2s,box-shadow .25s}
+.porte .form-group input:hover,.porte-rejoindre input:hover{border-color:#B4B4C4}
+.porte .form-group input:focus,.porte-rejoindre input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(75,69,166,.13)}
+.porte input::placeholder{color:#8A8A98!important}
+.porte .form-group{margin-bottom:18px}
+.porte .btn-main,.porte-rejoindre .btn,.porte-installer .btn:not(.ghost){
+  color:#fff;background:var(--grad);background-size:150% 150%;background-position:0 50%;border-radius:999px;
+  padding:18px 22px;font-size:17px;font-weight:600;letter-spacing:-.014em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 16px 30px -16px rgba(75,69,166,.9);
+  transition:background-position .7s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease),opacity .2s}
+.porte .btn-main:hover:not(:disabled),.porte-rejoindre .btn:hover:not(:disabled){transform:translateY(-2px);background-position:100% 50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 38px -18px rgba(75,69,166,.95)}
+.porte .btn-main:active,.porte-rejoindre .btn:active{transform:scale(.985)}
+
+/* ══ Connexion ══════════════════════════════════════════════════ */
+.porte-connexion .shell{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px;gap:14px}
+.porte-connexion .brand-pane{background:#0D0D11;border-radius:36px;padding:44px 52px 48px;justify-content:flex-start;position:sticky;top:14px;height:calc(100dvh - 28px);min-height:620px}
+.porte-connexion .brand-pane::before{background:
+  radial-gradient(640px 460px at 0 100%,rgba(104,62,180,.46),transparent 68%),
+  radial-gradient(620px 460px at 100% 0,rgba(31,165,168,.36),transparent 68%)}
+.porte-connexion .brand-pane>.ruban{position:absolute;inset:0;width:100%;height:100%}
+.porte-connexion .bp-noeud{position:absolute;right:22%;top:10%;width:200px;height:27%}
+.porte-connexion .bp-logo img{height:44px}
+.porte-connexion .bp-mid{max-width:560px;margin-top:auto}
+.porte-connexion .bp-mid h1{font-size:clamp(38px,4.1vw,60px);font-weight:600;letter-spacing:-.048em;line-height:1.02;margin-bottom:20px;text-wrap:balance}
+.porte-connexion .bp-mid h1 span,.porte-connexion .bp-stat b{background:linear-gradient(100deg,#A48BE8,#7FA8E6 48%,#5FD3D3);-webkit-background-clip:text;background-clip:text}
+.porte-connexion .bp-mid p{color:rgba(255,255,255,.76);font-size:18px;line-height:1.55;margin-bottom:26px;max-width:30em;text-wrap:pretty}
+.porte-connexion .bp-checks{gap:13px}
+.porte-connexion .bp-checks span{font-size:16px;font-weight:500;color:#fff;letter-spacing:-.01em}
+.porte-connexion .bp-checks i{width:24px;height:24px;background:#1FA5A8;border:0;color:#fff;font-size:12px}
+.porte-connexion .bp-stat{display:none}
+.porte-connexion .bp-quote{background:none;border:0;border-top:1px solid rgba(255,255,255,.18);border-radius:0;padding:26px 0 0;margin-top:34px;max-width:none}
+.porte-connexion .bp-quote p{font-size:16px;color:rgba(255,255,255,.76);line-height:1.55;margin-bottom:14px;max-width:44em}
+.porte-connexion .bp-quote b{font-size:14.5px;font-weight:600}.porte-connexion .bp-quote small{font-size:13.5px;color:rgba(255,255,255,.62)}
+.porte-connexion .bp-quote .av{width:40px;height:40px;font-size:15px;font-weight:600}
+
+.porte-connexion .form-pane{padding:92px 24px 56px}
+.porte-connexion .form-pane::before{display:none}
+.porte-connexion .back-link{top:16px;left:auto;right:12px;font-size:15px;font-weight:500;color:var(--ink-2);padding:11px 18px}
+.porte-connexion .back-link:hover{background:#F5F5F9}
+.porte-connexion .auth-card{max-width:440px;border:0;box-shadow:none;border-radius:0;padding:0;background:none}
+.porte-connexion .auth-title{font-size:clamp(34px,3.4vw,46px);font-weight:600;letter-spacing:-.048em;line-height:1.05;margin-bottom:10px;text-wrap:balance}
+.porte-connexion .auth-sub{font-size:17px;color:var(--muted);margin-bottom:30px;line-height:1.5}
+.porte-connexion .auth-tabs{background:#F2F2F7;padding:5px;margin-bottom:28px}
+.porte-connexion .tab-btn{padding:13px;font-size:16px;font-weight:600;letter-spacing:-.014em}
+.porte-connexion .tab-btn.active{box-shadow:0 1px 2px rgba(22,16,48,.06),0 6px 14px -6px rgba(22,16,48,.16)}
+.porte-connexion .toggle-password{top:35px;right:8px;width:44px;height:50px;color:#74748A}
+.porte-connexion .role-grid{gap:10px}
+.porte-connexion .role-card{border:1px solid var(--line-2);border-radius:20px;padding:20px 14px 18px;transition:border-color .2s,box-shadow .3s var(--ease),background .3s}
+.porte-connexion .role-card:hover{border-color:#B4B4C4}
+.porte-connexion .role-card.active{border-color:var(--acc);background:linear-gradient(145deg,#F3F1FC,#EAF6F7);box-shadow:0 0 0 1px var(--acc)}
+.porte-connexion .role-card .ri{font-size:24px;margin-bottom:9px;color:var(--acc)}
+.porte-connexion .role-card b{font-size:16.5px;font-weight:600;letter-spacing:-.022em}
+.porte-connexion .role-card small{font-size:13.5px;line-height:1.38;margin-top:3px}
+.porte-connexion .role-card.wide{padding:16px 18px;gap:16px}
+.porte-connexion #merchant-trial-note,.porte-connexion #ambassador-note,.porte-connexion .etape-note{border:0;border-radius:18px;padding:15px 18px;font-size:15px;line-height:1.5;background:linear-gradient(145deg,#F3F1FC,#EAF6F7);margin-bottom:20px}
+.porte-connexion #merchant-trial-note i,.porte-connexion #ambassador-note i{color:var(--acc);margin-right:4px}
+.porte-connexion .amb-code-msg{font-size:14px}
+.porte-connexion .amb-majeur{font-size:14.5px;gap:12px}.porte-connexion .amb-majeur input{width:20px;height:20px;accent-color:var(--acc)}
+.porte-connexion .auth-foot{font-size:14px;margin-top:22px}
+.porte-connexion .switch-hint{font-size:15.5px;margin-top:24px}
+.porte-connexion .mini-link{font-size:15px}
+.porte-connexion #pwdPanel p{font-size:14px!important;margin-top:18px!important}
+.porte-connexion #otpHint{font-size:15px!important}
+.porte-connexion .btn-oauth{min-height:56px;font-size:16.5px;font-weight:600;border-color:var(--line-2)}
+.porte-connexion .oauth-ou{font-size:14px;margin:22px 0 20px}
+.porte-connexion .verify-icon,.porte-connexion .pm-icon,.porte-reset .icon{width:84px;height:84px;border-radius:28px;border:0;font-size:34px;color:var(--acc);background:linear-gradient(145deg,#ECE8FA,#DFF2F3)}
+.porte-connexion .verify-wait{font-size:15px;line-height:1.45;border:0;background:#EAF6F7;padding:13px 20px;border-radius:20px}
+.porte-connexion .payment-overlay{background:rgba(13,13,17,.58)}
+.porte-connexion .payment-modal{max-width:460px;border:0;border-radius:36px;padding:44px 40px 34px;box-shadow:0 50px 100px -30px rgba(13,8,40,.6)}
+.porte-connexion .payment-modal h3{font-size:30px;font-weight:600;letter-spacing:-.045em;line-height:1.1;margin-bottom:12px}
+.porte-connexion .payment-modal .pm-sub{font-size:16.5px;line-height:1.5;margin-bottom:26px}
+.porte-connexion .pm-checks{gap:14px;margin-bottom:30px}.porte-connexion .pm-checks span{font-size:15.5px;line-height:1.45}.porte-connexion .pm-checks i{color:#1FA5A8;font-size:15px}
+.porte-connexion .pm-cancel{font-size:15px;padding:10px;margin-top:12px}
+.toast-notification,.toast{font-size:15px!important;background:#0D0D11!important;border:0!important;padding:15px 24px!important}
+
+@media (max-width:1100px) and (min-width:901px){.porte-connexion .brand-pane{padding:36px 36px 40px}}
+@media (max-height:800px){.porte-connexion .bp-quote{display:none}}
+@media (max-width:900px){
+  .porte-connexion .shell{padding:0;grid-template-columns:minmax(0,1fr)}
+  .porte-connexion .form-pane{justify-content:flex-start;padding:30px 20px 56px;overflow:hidden}
+  .porte-connexion .form-pane>.ruban{display:block;left:0;top:0;width:100%;height:230px}
+  .porte-connexion .form-pane>*:not(.ruban):not(.back-link){position:relative;z-index:1}
+  .porte-connexion .mobile-logo{align-self:flex-start;margin-bottom:112px}
+  .porte-connexion .mobile-logo img{height:40px}
+  .porte-connexion .back-link{top:26px;right:12px;background:rgba(255,255,255,.86)}
+  .porte-connexion .auth-title{font-size:38px}
+  .porte-connexion .mini-link{font-size:14px;padding:13px 2px}
+}
+@media (min-width:901px){.porte-connexion .form-pane>.ruban{display:none}}
+@media (max-width:560px){.porte-connexion .payment-modal{padding:36px 24px 26px;border-radius:30px}}
+
+/* ══ Inscription au comptoir ════════════════════════════════════
+   Le client tient son téléphone devant la caisse : le commerce d'abord,
+   une seule question, un seul bouton. */
+.porte-rejoindre{background:#F5F5F9;padding-top:24px;position:relative}
+.porte-rejoindre>.ruban{left:0;top:0;width:100%;height:300px;z-index:0}
+.porte-rejoindre>*:not(.ruban){position:relative;z-index:1}
+.porte-rejoindre>.logo{margin-bottom:92px}
+.porte-rejoindre>.logo img{height:42px}
+.porte-rejoindre .card{max-width:460px;border:0;border-radius:36px;padding:34px 30px 32px;box-shadow:0 2px 4px rgba(22,16,48,.03),0 50px 80px -44px rgba(38,24,92,.5)}
+.porte-rejoindre .shop{gap:16px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.porte-rejoindre .shop-av{width:68px;height:68px;border-radius:22px;font-weight:600;font-size:29px}
+.porte-rejoindre .shop-name{font-size:22px;font-weight:600;letter-spacing:-.034em;line-height:1.18}
+.porte-rejoindre .shop-sub{font-size:15px;margin-top:2px}
+.porte-rejoindre .gift{border:0;border-radius:20px;padding:16px 18px;font-size:15.5px;line-height:1.4;gap:14px;margin:-6px 0 24px;background:linear-gradient(145deg,#F3F1FC,#E6F5F6)}
+.porte-rejoindre .gift .ico{font-size:26px}
+.porte-rejoindre h1{font-size:clamp(30px,8vw,36px);font-weight:600;letter-spacing:-.048em;line-height:1.06;margin-bottom:10px;text-wrap:balance}
+.porte-rejoindre .lead{font-size:16.5px;line-height:1.5;margin-bottom:26px;text-wrap:pretty}
+.porte-rejoindre #code{font-weight:600;font-size:34px;letter-spacing:.34em;padding:16px 0 16px .34em;font-variant-numeric:tabular-nums}
+.porte-rejoindre .btn{margin-top:16px}
+.porte-rejoindre .msg{font-size:15px}
+.porte-rejoindre .links button{font-size:15.5px;font-weight:600}
+.porte-rejoindre .member{font-size:15.5px;margin-top:22px}
+.porte-rejoindre .foot{font-size:14px;margin-top:8px}
+.porte-rejoindre .btn-oauth{min-height:56px;font-size:16.5px;font-weight:600}
+.porte-rejoindre .oauth-ou{font-size:14px;margin:22px 0 20px}
+
+/* ══ Nouveau mot de passe, validation de l'e-mail ═══════════════ */
+.porte-reset,.porte-validation{background:#F5F5F9!important;overflow-x:clip}
+.porte-reset::before,.porte-validation::before{display:none}
+.porte-reset>.ruban,.porte-validation>.ruban{left:0;top:0;width:100%;height:100%;position:fixed;z-index:0;opacity:0}
+.porte-reset>.ruban.ruban-pret,.porte-validation>.ruban.ruban-pret{opacity:1}
+.porte-reset .logo,.porte-reset .card{z-index:1}
+.porte-reset .card,.porte-validation .validation-container{max-width:480px;border:0;border-radius:36px;padding:48px 44px 44px;background:#fff;backdrop-filter:none;box-shadow:0 2px 4px rgba(22,16,48,.03),0 60px 90px -48px rgba(38,24,92,.55)}
+.porte-reset h1,.porte-validation .status-title{font-size:32px;font-weight:600;letter-spacing:-.046em;line-height:1.08;margin-bottom:12px;text-wrap:balance;color:var(--ink)}
+.porte-reset .sub,.porte-validation .status-text{font-size:16.5px;line-height:1.52;color:var(--muted);margin-bottom:28px;text-wrap:pretty}
+.porte-reset #state-loading .dots i{background:var(--acc)}
+.porte-validation .status-text{margin-bottom:0}
+.porte-validation .cyber-grid,.porte-validation .blob{display:none!important}
+.porte-validation .loader{border-color:#E6E3F5;border-top-color:var(--acc)}
+.porte-validation .success-checkmark{background:#E4F6F1;color:#0B8A68}
+.porte-validation img[alt="KEEPO Logo"]{height:52px!important}
+@media (max-width:560px){.porte-reset .card,.porte-validation .validation-container{padding:38px 26px 32px;border-radius:30px}}
+
+/* ══ Installation ═══════════════════════════════════════════════ */
+.porte-installer{--ink:#fff;color:#fff;background:#0D0D11;overflow-x:clip}
+.porte-installer::before{content:"";position:fixed;inset:0;z-index:0;background:radial-gradient(760px 560px at 0 100%,rgba(104,62,180,.42),transparent 68%),radial-gradient(760px 560px at 100% 0,rgba(31,165,168,.32),transparent 68%)}
+.porte-installer>.ruban{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.porte-installer>*:not(.ruban):not(script):not([class^="kca"]){position:relative;z-index:1}
+.porte-installer .logo{gap:12px}
+.porte-installer .logo img{width:52px;height:52px;border-radius:15px;box-shadow:none;background:#fff;padding:6px}
+.porte-installer .logo span{font-family:var(--font);font-size:27px;font-weight:700;letter-spacing:-.04em}
+.porte-installer .card{max-width:440px;padding:42px 36px 38px;border-radius:36px;border:1px solid rgba(255,255,255,.12);background:rgba(20,18,30,.86);box-shadow:0 60px 100px -40px rgba(0,0,0,.9)}
+.porte-installer .pill{font-size:14.5px;font-weight:600;border:0;padding:8px 16px;margin-bottom:24px}
+.porte-installer .pill.android{background:rgba(31,165,168,.2);color:#7FE0E0}.porte-installer .pill.ios{background:rgba(164,139,232,.2);color:#C9B8F7}
+.porte-installer .emoji{font-size:0;margin-bottom:20px}
+.porte-installer .emoji i{font-size:46px;background:linear-gradient(135deg,#A48BE8,#5FD3D3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.porte-installer h1{font-family:var(--font);font-size:32px;font-weight:600;letter-spacing:-.046em;line-height:1.08;margin-bottom:14px;text-wrap:balance}
+.porte-installer .lead{font-size:16.5px;line-height:1.52;color:rgba(255,255,255,.78);text-wrap:pretty}
+.porte-installer .btn{font-family:var(--font);text-decoration:none}
+.porte-installer .btn.ghost{font-size:16.5px;font-weight:600;letter-spacing:-.012em;padding:17px 22px;border-radius:999px;color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);transition:background .25s}
+.porte-installer .btn.ghost:hover{background:rgba(255,255,255,.16)}
+.porte-installer .step .n{width:36px;height:36px;font-size:16px;font-weight:600;color:#fff;border:0;background:var(--grad)}
+.porte-installer .step .t{font-size:16px}
+.porte-installer .hint,.porte-installer .sec-note{font-size:14.5px;color:rgba(255,255,255,.74)}
+.porte-installer .arrow,.porte-installer .hint a,.porte-installer .ok-icon{color:#5FD3D3}
+
+/* ══ Page introuvable : le zéro est un ruban ════════════════════ */
+.porte-404{--ink:#fff;color:#fff;background:#0D0D11;position:relative;overflow:clip}
+.porte-404::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 560px at 0 100%,rgba(104,62,180,.42),transparent 68%),radial-gradient(760px 560px at 100% 0,rgba(31,165,168,.32),transparent 68%)}
+.porte-404>.ruban{inset:0;width:100%;height:100%}
+.porte-404>div:not([class^="kca"]){position:relative;z-index:1}
+.porte-404 .err-num{font-family:var(--font);font-weight:600;font-size:clamp(150px,27vw,380px);letter-spacing:-.05em;line-height:.9;margin-bottom:36px;background:none;-webkit-text-fill-color:#fff;color:#fff}
+.porte-404 .err-num span{-webkit-text-fill-color:transparent;color:transparent}
+.sans-ruban.porte-404 .err-num span{-webkit-text-fill-color:#5FD3D3}
+.porte-404 h1{font-family:var(--font);font-weight:600;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.046em;line-height:1.06}
+.porte-404 p{font-size:18px;color:rgba(255,255,255,.78);text-wrap:balance}
+.porte-404 a{font-family:var(--font);font-weight:600;font-size:16.5px;letter-spacing:-.012em;padding:17px 26px}
+.porte-404 a.primary{background:#fff;color:#0D0D11;box-shadow:none}
+.porte-404 a.primary:hover{box-shadow:0 22px 40px -18px rgba(255,255,255,.5)}
+.porte-404 a.ghost{border-color:rgba(255,255,255,.3);background:rgba(13,13,17,.5);color:#fff}
+
+@media (prefers-reduced-motion:reduce){.ruban{transition:none}}

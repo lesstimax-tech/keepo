@@ -314,8 +314,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
     <script src="/js/keepo-mesure.js" defer></script>
+<link rel="stylesheet" href="/css/vitrine.css?v=1">
 </head>
-<body>
+<body class="v v-amb">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
@@ -348,6 +349,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
 <main>
 
 <section class="hero" aria-labelledby="titre">
+  <canvas class="ruban" data-ruban="anse" data-largeur=".24" data-ancre="#noeudCode" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
      <div class="hero-standard">
@@ -387,6 +389,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
     </div>
 
     <div class="apercu" aria-label="Exemple d'espace ambassadeur">
+      <div class="noeud-code" id="noeudCode" aria-hidden="true"></div>
       <div class="ecran">
         <div class="ecran-top"><b>Mon espace ambassadeur</b><span class="tag-ex">Exemple</span></div>
         <div class="code-box">
@@ -634,6 +637,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
 <section class="final" aria-labelledby="t-fin">
   <div class="wrap">
     <div class="boite">
+      <canvas class="ruban" data-ruban="noeud" data-nuit data-ombre data-largeur=".19" data-ancre="#noeudFin" aria-hidden="true"></canvas>
+      <div class="noeud-fin" id="noeudFin" aria-hidden="true"></div>
       <h2 id="t-fin" data-tu="Ton code t'attend">Votre code vous attend</h2>
       <p data-tu="Une minute pour créer ton compte. Tu peux partager ton lien dès aujourd'hui.">Une minute pour créer votre compte. Vous pouvez partager votre lien dès aujourd'hui.</p>
       <a href="connexion.html?tab=register&amp;role=ambassadeur" class="btn btn-grad">Devenir ambassadeur <svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -738,5 +743,6 @@ document.querySelectorAll('a[href*="role=ambassadeur"]').forEach(function (lien)
   });
 });
 </script>
+<script src="/js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>

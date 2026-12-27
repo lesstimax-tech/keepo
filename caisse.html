@@ -341,11 +341,14 @@
             *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
         }
     </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/espaces.css?v=1">
 </head>
-<body>
+<body class="esp esp-cai">
 
 <!-- ═══════════ LOGIN ═══════════ -->
 <div id="loginScreen" class="login-wrap">
+    <canvas class="ruban" data-ruban="vague" aria-hidden="true"></canvas>
     <div class="login-card">
         <div class="login-logo">K</div>
         <h1 class="login-title">Mode Caisse</h1>
@@ -423,6 +426,7 @@
             <div class="caisse-panel-title"><i class="fa-solid fa-camera"></i> Scanner de QR Client</div>
             <div class="scanner-zone" id="scanner-zone">
                 <div class="scanner-empty">
+                    <canvas class="ruban" data-ruban="vague" data-nuit aria-hidden="true"></canvas>
                     <div class="icon"><i class="fa-solid fa-camera"></i></div>
                     <div style="font-size:14px;text-align:center;">Cliquez pour activer la caméra<br><span style="font-size:11px;">puis pointez vers le QR du client</span></div>
                     <button class="scanner-start-btn" onclick="startCaisseScanner()">
@@ -1184,6 +1188,7 @@ function escapeHtml(s) {
 
 window.addEventListener('DOMContentLoaded', init);
 </script>
-<script src="js/keepo-assistant.js" defer></script>
+<script src="js/keepo-assistant.js?v=2" defer></script>
+<script src="js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>

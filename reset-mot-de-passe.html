@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#16B8C4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <style>
@@ -83,8 +83,10 @@ h1{font-family:var(--font-d);font-weight:800;font-size:22px;margin-bottom:6px;le
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/portes.css?v=1">
 </head>
-<body>
+<body class="porte porte-reset">
+<canvas class="ruban" data-ruban="vague" data-largeur=".13" data-echelle="1.1"></canvas>
 
 <div class="toast" id="toast"></div>
 <div class="logo"><a href="/"><img src="img/logo.png" alt="KEEPO"></a></div>
@@ -209,6 +211,7 @@ async function goToApp() {
     window.location.href = (profile && profile.role === 'commercant') ? '/dashboard-commercant' : '/dashboard-client';
 }
 </script>
-<script src="js/keepo-assistant.js" defer></script>
+<script src="js/keepo-assistant.js?v=2" defer></script>
+<script src="/js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>

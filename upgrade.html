@@ -292,12 +292,13 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
 }
 </style>
     <script src="/js/keepo-mesure.js" defer></script>
+<link rel="stylesheet" href="/css/vitrine.css?v=1">
 </head>
-<body>
+<body class="v v-pro">
 
 <header id="hd">
     <div class="wrap nav">
-        <a href="/" class="logo">KEE<span class="grad">PO</span></a>
+        <a href="/" class="logo"><img src="/img/logo.png" alt=""><span>KEEPO</span></a>
         <nav class="nav-links">
             <a href="#comparatif">Comparatif</a>
             <a href="#fonctions">Fonctionnalités</a>
@@ -310,6 +311,7 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
 
 <!-- ═══════════ HERO ═══════════ -->
 <section class="hero">
+    <canvas class="ruban" data-ruban="vague" data-largeur=".17" aria-hidden="true"></canvas>
     <div class="wrap">
         <div class="chip"><i class="fa-solid fa-bolt"></i> Sans engagement · Résiliation en un clic</div>
         <h1>Passez à Pro Scale,<br><span class="grad">débloquez tout KEEPO</span></h1>
@@ -377,9 +379,9 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
             </table>
         </div>
         <p style="text-align:center;color:var(--muted);font-size:14.5px;margin:22px auto 0;max-width:52ch;">
-            Une troisieme formule existe&nbsp;: <strong style="color:var(--ink);">Smart, a 24,90&nbsp;&euro;/mois</strong>,
-            limitee a 50 clients fideles et un point de vente, avec les campagnes manuelles mais sans
-            envois programmes. De quoi demarrer,
+            Une troisième formule existe&nbsp;: <strong style="color:var(--ink);">Smart, à 24,90&nbsp;&euro;/mois</strong>,
+            limitée à 50 clients fidèles et un point de vente, avec les campagnes manuelles mais sans
+            envois programmés. De quoi démarrer,
             puis monter quand votre fichier grandit.
         </p>
         <div style="display:none">
@@ -578,6 +580,8 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
 <section class="final">
     <div class="wrap">
         <div class="final-card">
+            <canvas class="ruban" data-ruban="noeud" data-nuit data-ombre data-largeur=".19" data-ancre="#noeudFin" aria-hidden="true"></canvas>
+            <div class="noeud-fin" id="noeudFin" aria-hidden="true"></div>
             <h2>Prêt à débloquer tout KEEPO ?</h2>
             <p>Activation immédiate. Sans engagement. Résiliable en un clic.</p>
             <button onclick="goToCheckout('pro')" class="btn btn-lg" id="finalCta">
@@ -690,6 +694,7 @@ async function goToCheckout(plan) {
     }
 }
 </script>
-<script src="js/keepo-assistant.js" defer></script>
+<script src="js/keepo-assistant.js?v=2" defer></script>
+<script src="/js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>

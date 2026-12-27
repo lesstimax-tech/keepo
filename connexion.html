@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
@@ -336,8 +336,9 @@ label .opt{font-weight:500;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="/js/keepo-mesure.js" defer></script>
+<link rel="stylesheet" href="/css/portes.css?v=1">
 </head>
-<body>
+<body class="porte porte-connexion">
 
 <div id="toastMessage" class="toast-notification"></div>
 
@@ -364,6 +365,7 @@ label .opt{font-weight:500;color:var(--muted)}
 
   <!-- ════════ PANNEAU MARQUE ════════ -->
   <aside class="brand-pane" aria-hidden="true">
+    <canvas class="ruban" data-ruban="anse" data-nuit data-ombre data-largeur=".19" data-ancre="#bpNoeud"></canvas><div class="bp-noeud" id="bpNoeud"></div>
     <div class="bp-logo"><a href="/"><img src="img/logo.png" alt="KEEPO"></a></div>
     <div class="bp-mid">
       <h1>La fidélité qui fait <span>revenir vos clients</span>.</h1>
@@ -386,6 +388,7 @@ label .opt{font-weight:500;color:var(--muted)}
 
   <!-- ════════ PANNEAU FORMULAIRES ════════ -->
   <main class="form-pane">
+    <canvas class="ruban" data-ruban="vague" data-largeur=".19" data-echelle=".8" data-y=".06"></canvas>
     <a href="/" class="back-link">← Retour au site</a>
     <div class="mobile-logo"><a href="/"><img src="img/logo.png" alt="KEEPO"></a></div>
 
@@ -1025,6 +1028,7 @@ async function otpResend() {
     await otpAction();
 }
 </script>
-<script src="js/keepo-assistant.js" defer></script>
+<script src="js/keepo-assistant.js?v=2" defer></script>
+<script src="/js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>

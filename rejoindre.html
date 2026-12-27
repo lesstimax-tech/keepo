@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#FAFAFC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
@@ -125,8 +125,10 @@ input:focus{outline:none;border-color:var(--teal-deep);box-shadow:0 0 0 3.5px rg
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 </style>
+<link rel="stylesheet" href="/css/portes.css?v=1">
 </head>
-<body>
+<body class="porte porte-rejoindre">
+<canvas class="ruban" data-ruban="vague" data-largeur=".17" data-echelle=".72" data-y=".14"></canvas>
 
 <a href="/" class="logo"><img src="img/logo.png" alt="KEEPO"></a>
 
@@ -406,5 +408,6 @@ async function afficherCommerce() {
   afficherCommerce().catch(() => {});
 })();
 </script>
+<script src="/js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>

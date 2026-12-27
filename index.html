@@ -42,537 +42,7 @@
 }
 </script>
 
-<style>
-/* ════════════════════════════════════════════════════════════════
-   KEEPO — direction « Clarté »
-   Blanc travaillé (courbes topographiques, grille, halos), bleu
-   discret, grille nette. Précision d'outil professionnel.
-   ════════════════════════════════════════════════════════════════ */
-:root{
-  --ink:#0D0D11;
-  --ink-2:#33333D;
-  --muted:#61616B;
-  --faint:#8E8E98;
-  --paper:#FFFFFF;
-  --bg:#FAFAFB;
-  --bg-2:#F4F5F8;
-  --card:#FFFFFF;
-  --line:#EAEAEF;
-  --line-2:#DDDDE4;
-  /* Accents repris du logo (échantillonné) : violet-indigo → turquoise */
-  --acc:#4B45A6;
-  --acc-ink:#3B3689;
-  --acc-2:#1FA5A8;
-  --acc-soft:#F0EFFA;
-  --acc-line:rgba(75,69,166,.22);
-  --grad:linear-gradient(135deg,#5A32A0 0%,#3F63A4 52%,#1FA5A8 100%);
-  --grad-soft:linear-gradient(135deg,rgba(90,50,160,.10),rgba(31,165,168,.10));
-  --ok:#0E9F6E;
-  --shadow-xs:0 1px 2px rgba(13,13,17,.05);
-  --shadow-sm:0 2px 4px rgba(13,13,17,.04),0 1px 2px rgba(13,13,17,.05);
-  --shadow-md:0 18px 40px -24px rgba(13,13,17,.28),0 2px 6px rgba(13,13,17,.04);
-  --shadow-lg:0 40px 80px -40px rgba(13,13,17,.40),0 2px 8px rgba(13,13,17,.05);
-  --r:9px;--r-sm:6px;--r-lg:14px;
-  --ease:cubic-bezier(.16,1,.3,1);
-  --font-d:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-b:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-b);
-  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  font-feature-settings:'cv02','cv03','cv04','cv11';overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--acc);color:#fff}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-section{padding:104px 0;position:relative}
-.center{text-align:center}
-
-/* ── FONDS ──────────────────────────────────────────────────────
-   Trois couches empilées : courbes topographiques (canvas, généré),
-   grille pointillée, halos colorés. Jamais de blanc plat. */
-#topo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
-body::before{ /* grille fine */
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(circle,rgba(13,13,17,.055) 1px,transparent 1px);
-  background-size:26px 26px;
-  mask-image:linear-gradient(180deg,#000,transparent 42%);
-  -webkit-mask-image:linear-gradient(180deg,#000,transparent 42%);
-}
-body::after{ /* halos */
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(760px 380px at 78% -6%,rgba(59,91,255,.10),transparent 64%),
-    radial-gradient(560px 320px at 8% 12%,rgba(59,91,255,.05),transparent 60%);
-}
-.nav,section,footer,.trust{position:relative;z-index:1}
-/* Sections « posées » sur le fond : voile translucide, jamais opaque */
-#features,#how,.final{background:rgba(255,255,255,.58);backdrop-filter:blur(2px);
-  -webkit-backdrop-filter:blur(3px)}
-.mkt,#avis,#faq{background:rgba(244,245,248,.66);backdrop-filter:blur(2px);
-  -webkit-backdrop-filter:blur(3px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-#pricing{background:rgba(255,255,255,.62);backdrop-filter:blur(2px);
-  -webkit-backdrop-filter:blur(3px)}
-
-/* ── Typographie ────────────────────────────────────────────── */
-h1,h2,h3{font-family:var(--font-d);color:var(--ink);margin:0;text-wrap:balance;
-  letter-spacing:-.035em;font-weight:600}
-h1{font-size:clamp(38px,5.2vw,58px);line-height:1.04;letter-spacing:-.042em}
-h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08}
-h3{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
-p{margin:0}
-.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;
-  color:var(--muted);border:1px solid var(--line-2);background:rgba(255,255,255,.7);
-  padding:5px 13px;border-radius:999px;margin-bottom:20px}
-.eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc)}
-.sec-head{max-width:640px;margin-bottom:52px}
-.sec-head.center{margin-left:auto;margin-right:auto}
-.sec-head p{color:var(--muted);font-size:17px;margin-top:16px;max-width:58ch;line-height:1.62}
-.sec-head.center p{margin-left:auto;margin-right:auto}
-.icon{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;
-  stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em}
-
-/* ── Boutons ────────────────────────────────────────────────── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;
-  font-size:14.5px;padding:11px 20px;border-radius:var(--r);border:1px solid transparent;
-  cursor:pointer;white-space:nowrap;
-  transition:transform .3s var(--ease),box-shadow .3s var(--ease),
-             background .22s var(--ease),border-color .22s var(--ease)}
-/* Bouton principal aux couleurs du logo. La lueur au survol reprend le dégradé. */
-.btn-grad{background:var(--grad);color:#fff!important;box-shadow:0 6px 16px -8px rgba(75,69,166,.6);
-  background-size:140% 140%;background-position:0% 50%;
-  transition:background-position .6s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
-.btn-grad:hover{transform:translateY(-2px);background-position:100% 50%;
-  box-shadow:0 14px 30px -12px rgba(75,69,166,.75)}
-.btn-grad:active{transform:translateY(0)}
-.btn-ghost{background:rgba(255,255,255,.86);color:var(--ink);border-color:var(--line-2)}
-.btn-ghost:hover{background:#fff;border-color:var(--ink);transform:translateY(-2px)}
-.btn-sm{padding:8px 15px;font-size:13.5px;border-radius:var(--r-sm)}
-
-/* ── Navigation ─────────────────────────────────────────────── */
-/* Le header est #hd ; la barre elle-même porte les DEUX classes .wrap.nav */
-#amb-bandeau{background:var(--ink);color:#fff;font-size:14px}
-#amb-bandeau[hidden]{display:none}
-.amb-bandeau-in{display:flex;align-items:center;justify-content:center;gap:6px 16px;padding-top:9px;padding-bottom:9px;text-align:center}
-@media (max-width:640px){
-  #amb-bandeau{font-size:13px}
-  .amb-bandeau-in{justify-content:space-between;text-align:left;gap:10px;padding-top:8px;padding-bottom:8px}
-  .amb-long{display:none}
-}
-#amb-bandeau b{letter-spacing:.05em}
-#amb-bandeau a{background:#fff;color:var(--ink);font-weight:600;font-size:13px;padding:5px 12px;border-radius:999px;white-space:nowrap}
-#hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.78);
-  backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
-  border-bottom:1px solid var(--line)}
-.wrap.nav{display:flex;align-items:center;justify-content:space-between;gap:22px;height:64px}
-.logo{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:17px;
-  letter-spacing:-.04em}
-.logo img{height:26px;width:auto}
-.nav-links{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
-.nav-links li{display:flex;align-items:center}
-/* :not(.btn) — sinon cette règle écrase la couleur du bouton (texte sombre sur fond sombre) */
-.nav-links a:not(.btn){color:var(--muted);font-size:14px;font-weight:450;position:relative;
-  transition:color .2s var(--ease)}
-.nav-links a:not(.btn):hover{color:var(--ink)}
-.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;
-  background:var(--acc);transform:scaleX(0);transform-origin:center;
-  transition:transform .32s var(--ease)}
-.nav-links a:not(.btn):hover::after{transform:scaleX(1)}
-/* Bouton burger : deux barres qui se croisent à l'ouverture */
-.burger{display:none;position:relative;background:rgba(255,255,255,.8);
-  border:1px solid var(--line-2);border-radius:var(--r-sm);width:40px;height:36px;
-  cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.burger span{display:block;width:16px;height:1.6px;background:var(--ink);border-radius:2px;
-  transition:transform .3s var(--ease),opacity .2s var(--ease)}
-.burger.x span:first-child{transform:translateY(3.3px) rotate(45deg)}
-.burger.x span:last-child{transform:translateY(-3.3px) rotate(-45deg)}
-
-/* Menu mobile : masqué par défaut, déplié par la classe .open (posée par le JS) */
-#mobileNav{display:none;position:fixed;top:var(--hd-h,65px);left:0;right:0;z-index:59;
-  background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(16px);
-  -webkit-backdrop-filter:saturate(180%) blur(16px);
-  border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);
-  padding:14px 24px 22px;max-height:calc(100dvh - var(--hd-h,65px));overflow-y:auto;
-  flex-direction:column;gap:2px}
-#mobileNav.open{display:flex;animation:mnav .28s var(--ease)}
-@keyframes mnav{from{opacity:0;transform:translateY(-10px)}}
-#mobileNav a{display:flex;align-items:center;gap:8px;padding:13px 4px;font-size:16px;
-  font-weight:500;color:var(--ink);border-bottom:1px solid var(--line)}
-#mobileNav a:last-of-type{border-bottom:none}
-#mobileNav .btn{justify-content:center;padding:14px 20px;font-size:15px;border-bottom:none}
-
-/* ── Héro ───────────────────────────────────────────────────── */
-.hero{padding-top:70px;padding-bottom:92px}
-.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:56px;align-items:center}
-.hero-badge{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);
-  background:rgba(255,255,255,.8);border:1px solid var(--line-2);padding:6px 14px;
-  border-radius:999px;margin-bottom:24px;box-shadow:var(--shadow-xs);
-  transition:border-color .25s var(--ease),transform .25s var(--ease)}
-.hero-badge:hover{border-color:var(--acc-line);transform:translateY(-1px)}
-.hero-badge .dot{width:5px;height:5px;border-radius:50%;background:var(--grad);
-  box-shadow:0 0 0 3px var(--acc-soft);animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.4}}
-.hero-sub{font-size:17.5px;color:var(--muted);margin-top:20px;max-width:52ch;line-height:1.62}
-.hero-sub strong{color:var(--ink);font-weight:600}
-.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.hero-proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:13.5px;color:var(--muted)}
-.hero-proof span{display:inline-flex;align-items:center;gap:7px}
-.hero-proof .icon{color:var(--ok);font-size:15px}
-.hero-stats{display:flex;gap:34px;margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
-.hstat .n{font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1;
-  font-variant-numeric:tabular-nums}
-.hstat .l{font-size:12.5px;color:var(--muted);margin-top:6px;max-width:16ch;line-height:1.45}
-
-/* ── Aperçu photographique du tableau de bord ────────────────── */
-.apercu{margin:60px auto 0;max-width:820px;display:grid;
-  grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:38px;align-items:center}
-/* Le fichier a un fond blanc : la fusion en multiplication le fait
-   disparaître sur n'importe quel fond clair, sans détourage. */
-.apercu img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
-.apercu figcaption{font-size:16.5px;line-height:1.68;color:var(--muted);max-width:44ch}
-.apercu figcaption b{display:block;font-family:var(--font-d);font-size:19px;font-weight:600;
-  letter-spacing:-.02em;color:var(--ink);margin-bottom:10px}
-@media(max-width:760px){
-  .apercu{grid-template-columns:1fr;gap:20px;justify-items:center;text-align:center}
-  .apercu img{max-width:250px}
-  .apercu figcaption{max-width:38ch}
-}
-
-/* ── Maquette produit ───────────────────────────────────────── */
-.hero-visual{position:relative;display:flex;justify-content:center;perspective:1200px}
-.phone{position:relative;width:296px;border-radius:47px;padding:11px;
-  /* La bande métallique : les reflets alternés en font un bord biseauté
-     plutôt qu'un aplat noir. */
-  background:linear-gradient(155deg,#43434E 0%,#1B1B22 18%,#2E2E38 48%,#141419 76%,#3C3C47 100%);
-  box-shadow:var(--shadow-lg),inset 0 0 0 1px rgba(255,255,255,.12),
-    inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.08);
-  transform-style:preserve-3d;
-  animation:float 8s ease-in-out infinite;will-change:transform}
-@keyframes float{0%,100%{transform:translateY(0) rotateX(3deg) rotateY(-6deg)}
-  50%{transform:translateY(-12px) rotateX(-2deg) rotateY(5deg)}}
-/* Rayon concentrique : 47 du châssis moins 11 de bordure = 36. C'est ce
-   décalage qui distingue un vrai téléphone d'un rectangle arrondi. */
-.p-screen{position:relative;background:#F2F3F7;border-radius:36px;padding:0 13px 30px;
-  transform-style:preserve-3d}
-/* Un reflet de verre à peine visible : sans lui, l'écran reste un aplat. */
-.p-screen::after{content:"";position:absolute;inset:0;border-radius:36px;pointer-events:none;
-  background:linear-gradient(148deg,rgba(255,255,255,.75),rgba(255,255,255,0) 34%)}
-/* L'île dynamique : détachée du bord, contrairement à l'ancienne encoche. */
-.p-island{position:absolute;top:10px;left:50%;transform:translateX(-50%);
-  width:88px;height:27px;border-radius:99px;background:#000;z-index:4}
-.p-island::after{content:"";position:absolute;top:50%;right:8px;transform:translateY(-50%);
-  width:9px;height:9px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#2C3757,#08080F 70%);
-  box-shadow:0 0 0 1px rgba(120,150,220,.20)}
-.p-home{position:absolute;left:50%;bottom:11px;transform:translateX(-50%);
-  width:106px;height:4px;border-radius:99px;background:rgba(13,13,17,.26);z-index:4}
-/* Boutons latéraux : une barre par côté, les deux autres venant des ombres
-   portées — bouton Action et volumes à gauche, veille à droite. */
-.p-side{position:absolute;width:3px;border-radius:3px;
-  background:linear-gradient(180deg,#4E4E5A,#2A2A34)}
-.p-side.gauche{left:-3px;top:112px;height:30px;
-  box-shadow:0 -44px 0 0 #43434E,0 46px 0 0 #43434E}
-.p-side.droite{right:-3px;top:148px;height:58px}
-.p-head{display:flex;align-items:center;justify-content:space-between;padding:46px 3px 15px;color:var(--ink)}
-.p-brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;letter-spacing:-.02em}
-.p-brand i{width:17px;height:17px;border-radius:5px;background:var(--grad);display:block}
-.p-avatar{width:25px;height:25px;border-radius:50%;background:rgba(13,13,17,.10)}
-.p-card{background:#fff;border-radius:17px;padding:19px;transform:translateZ(30px);
-  border:1px solid rgba(13,13,17,.07);
-  /* Deux couches : une ombre large pour poser la carte, une courte pour
-     la decoller du fond. Sur clair, une seule ombre serree ne detache pas. */
-  box-shadow:0 12px 28px -12px rgba(13,13,17,.26),0 2px 6px -2px rgba(13,13,17,.09)}
-.p-chip{display:inline-block;font-size:10.5px;font-weight:500;color:var(--acc);
-  background:var(--acc-soft);padding:4px 9px;border-radius:999px}
-.p-shop{font-size:18px;font-weight:600;margin-top:12px;letter-spacing:-.03em}
-.p-pts{font-size:42px;font-weight:600;line-height:1;margin-top:8px;letter-spacing:-.045em;
-  font-variant-numeric:tabular-nums}
-.p-pts small{font-size:11.5px;font-weight:450;color:var(--muted);margin-left:7px}
-.p-bar{height:5px;border-radius:99px;background:#F1F1F5;margin-top:15px;overflow:hidden}
-.p-bar i{display:block;height:100%;width:85%;border-radius:99px;background:var(--grad)}
-.p-next{font-size:12px;color:var(--muted);margin-top:11px}
-.p-next b{color:var(--acc);font-weight:600}
-.p-foot{display:flex;align-items:center;gap:12px;margin-top:17px;padding-top:15px;
-  border-top:1px solid var(--line)}
-.p-qr{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5px;width:52px;flex:0 0 auto}
-.p-qr span{aspect-ratio:1;border-radius:1.5px;background:#F1F1F5}
-.p-qr span.o{background:#0D0D11}
-.p-scan{font-size:10px;color:var(--muted);line-height:1.4}
-.p-scan b{display:block;color:var(--ink);font-size:11px;font-weight:600;margin-bottom:2px}
-.chip-float{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  border:1px solid var(--line);border-radius:var(--r);padding:11px 14px;
-  box-shadow:var(--shadow-md);will-change:transform}
-.chip-a{top:7%;left:-5%}
-.chip-b{bottom:9%;right:-7%}
-.chip-float .n{font-size:21px;font-weight:600;letter-spacing:-.04em;line-height:1}
-.chip-float .t{font-size:11px;color:var(--muted);line-height:1.4}
-.chip-float .t b{display:block;color:var(--ink);font-size:12px;font-weight:600}
-.chip-float .t span{font-size:10px}
-.chip-float .ok{width:24px;height:24px;border-radius:50%;background:#E7F7F0;color:var(--ok);
-  display:grid;place-items:center;font-weight:700;font-size:12px;flex:0 0 auto}
-
-/* ── Bande de confiance (défilement doux) ───────────────────── */
-.trust{background:rgba(13,13,17,.97);color:rgba(255,255,255,.72);overflow:hidden;padding:0}
-.trust-row{display:flex;gap:46px;padding:15px 0;white-space:nowrap;width:max-content;
-  animation:marquee 40s linear infinite;font-size:13px}
-.trust:hover .trust-row{animation-play-state:paused}
-@keyframes marquee{to{transform:translateX(-50%)}}
-.trust-row span{display:inline-flex;align-items:center;gap:8px}
-.trust-row .icon{color:var(--acc);font-size:15px}
-
-/* ── Cartes ─────────────────────────────────────────────────── */
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.feat{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:var(--r-lg);
-  padding:28px 24px;position:relative;overflow:hidden;
-  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s var(--ease)}
-.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-2)}
-.feat-ico{width:40px;height:40px;border-radius:10px;background:var(--grad-soft);color:var(--acc);
-  display:grid;place-items:center;font-size:18px;margin-bottom:18px;
-  transition:transform .4s var(--ease)}
-.feat:hover .feat-ico{transform:scale(1.08) rotate(-4deg)}
-.feat h3{margin-bottom:9px}
-.feat p{color:var(--muted);font-size:15px}
-
-.mkt-badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;
-  color:var(--acc);background:var(--acc-soft);border:1px solid var(--acc-line);
-  padding:5px 12px;border-radius:999px;margin-bottom:16px}
-.mkt-sub{color:var(--muted);font-size:17px;margin-top:14px;max-width:58ch}
-.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.mkt-card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--r-lg);
-  padding:26px 24px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.mkt-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
-.mkt-ico{width:38px;height:38px;border-radius:10px;background:var(--acc-soft);color:var(--acc);
-  display:grid;place-items:center;font-size:17px;margin-bottom:16px}
-.mkt-card h3{margin-bottom:8px}
-.mkt-card p{color:var(--muted);font-size:14.5px}
-.mkt-foot{margin-top:34px;text-align:center;color:var(--muted);font-size:14px}
-
-/* ── Étapes ─────────────────────────────────────────────────── */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
-.step{position:relative;padding-left:52px}
-.step .num{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:10px;
-  background:var(--paper);border:1px solid var(--line-2);color:var(--ink);display:grid;
-  place-items:center;font-size:14px;font-weight:600;box-shadow:var(--shadow-xs);
-  font-variant-numeric:tabular-nums}
-.step h3{margin:6px 0 8px}
-.step p{color:var(--muted);font-size:15px}
-
-/* ── Résultats (bloc sombre) ────────────────────────────────── */
-.results{background:transparent;padding-top:0;padding-bottom:104px}
-.results .wrap{background:#0D0D11;border-radius:18px;padding:60px 44px;overflow:hidden;
-  box-shadow:var(--shadow-lg);position:relative}
-.results .wrap::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(600px 260px at 50% -10%,rgba(59,91,255,.28),transparent 66%)}
-.results h2,.results .sec-head p{color:#fff;position:relative}
-.results .sec-head p{color:rgba(255,255,255,.62)}
-.results .eyebrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);
-  color:rgba(255,255,255,.8);position:relative}
-.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
-.res{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);
-  border-radius:var(--r-lg);padding:28px 24px;transition:background .35s var(--ease)}
-.res:hover{background:rgba(255,255,255,.07)}
-.res .n{font-size:clamp(34px,4.4vw,46px);font-weight:600;color:#fff;line-height:1;
-  letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-.res .l{color:rgba(255,255,255,.6);font-size:13.5px;margin-top:10px}
-.res-note{text-align:center;color:rgba(255,255,255,.4);font-size:12.5px;margin-top:24px;position:relative}
-
-/* ── Témoignages ────────────────────────────────────────────── */
-.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tst{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--r-lg);
-  padding:28px 26px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.tst:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.tst p{font-size:15.5px;color:var(--ink-2);line-height:1.6}
-.tst .n{display:block;margin-top:18px;font-weight:600;font-size:14px}
-.tst .l{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-
-/* ── Tarifs ─────────────────────────────────────────────────── */
-.bill-toggle{display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.9);
-  border:1px solid var(--line-2);border-radius:999px;padding:3px;margin:0 auto 42px;
-  position:relative;left:50%;transform:translateX(-50%);box-shadow:var(--shadow-xs)}
-.bill-toggle button{font-family:inherit;font-size:13.5px;font-weight:500;color:var(--muted);
-  background:none;border:none;padding:9px 18px;border-radius:999px;cursor:pointer;
-  transition:background .25s var(--ease),color .25s var(--ease)}
-.bill-toggle button.on{background:var(--ink);color:#fff}
-.bill-toggle .save{font-size:11.5px;color:var(--acc);margin-left:5px;font-weight:600}
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;margin:0 auto}
-.plan{background:rgba(255,255,255,.96);border:1px solid var(--line-2);border-radius:var(--r-lg);
-  padding:32px 28px;position:relative;display:flex;flex-direction:column;
-  transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.plan:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
-.plan.hot{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft),var(--shadow-sm)}
-.plan-pop{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--grad);
-  color:#fff;font-size:11.5px;font-weight:600;padding:5px 13px;border-radius:999px;white-space:nowrap;
-  box-shadow:0 6px 14px -6px rgba(59,91,255,.7)}
-.plan h3{font-size:20px}
-.plan .for{color:var(--muted);font-size:14px;margin-top:6px;min-height:42px}
-.price{font-size:44px;font-weight:600;line-height:1;letter-spacing:-.05em;
-  font-variant-numeric:tabular-nums}
-.price.grad-text{color:var(--acc)}
-.per{font-size:14px;color:var(--muted);font-weight:450;margin-left:4px}
-.bill-note{font-size:12px;color:var(--faint);margin-top:8px}
-.plan ul{list-style:none;padding:0;margin:22px 0;display:flex;flex-direction:column;gap:10px;flex:1}
-.plan li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2);align-items:flex-start}
-.plan li .icon{color:var(--ok);flex:0 0 auto;margin-top:5px;font-size:14px}
-.plan .btn{width:100%}
-.plan-foot{text-align:center;font-size:12px;color:var(--faint);margin-top:12px}
-.pro-chip{display:inline-block;background:var(--acc-soft);color:var(--acc);font-size:11px;
-  font-weight:600;padding:2px 7px;border-radius:5px;margin-left:5px}
-.cmp-wrap{max-width:820px;margin:54px auto 0}
-.cmp-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-lg);
-  background:rgba(255,255,255,.94)}
-.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
-.cmp th,.cmp td{padding:13px 17px;text-align:left;border-bottom:1px solid var(--line)}
-.cmp thead th{background:var(--bg-2);font-weight:600;font-size:13px}
-.cmp tbody tr:last-child td{border-bottom:none}
-.cmp tbody tr:hover{background:var(--bg)}
-.cmp .col-pro{background:rgba(59,91,255,.035)}
-.cmp .yes{color:var(--ok);font-weight:500}
-.cmp .no{color:var(--faint)}
-.cmp .soon{color:var(--acc);font-weight:500}
-.tag-pro{background:var(--acc);color:#fff;font-size:10.5px;font-weight:600;padding:2px 6px;
-  border-radius:4px;margin-left:5px}
-.tag-soon{background:var(--bg-2);color:var(--muted);font-size:10.5px;font-weight:600;padding:2px 6px;
-  border-radius:4px;margin-left:5px}
-
-/* ── FAQ ────────────────────────────────────────────────────── */
-.faq-list{max-width:780px;margin:0 auto;background:rgba(255,255,255,.9);
-  border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
-.faq{border-bottom:1px solid var(--line)}
-.faq:last-child{border-bottom:none}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:18px;
-  padding:19px 22px;cursor:pointer;font-weight:500;font-size:16px;list-style:none;
-  transition:background .22s var(--ease)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:hover{background:var(--bg)}
-.faq .chev{flex:0 0 auto;color:var(--muted);transition:transform .32s var(--ease),color .2s;font-size:16px}
-.faq[open] .chev{transform:rotate(180deg);color:var(--acc)}
-.faq .ans{padding:0 22px 20px;color:var(--muted);font-size:15px;max-width:70ch;
-  animation:ansIn .36s var(--ease)}
-@keyframes ansIn{from{opacity:0;transform:translateY(-6px)}}
-
-/* ── Final ──────────────────────────────────────────────────── */
-.final-card{background:#0D0D11;border-radius:18px;padding:70px 44px;text-align:center;
-  position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
-.final-card::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(620px 300px at 50% 0%,rgba(59,91,255,.32),transparent 66%)}
-.final-card>*{position:relative}
-.final-card h2{color:#fff;max-width:18ch;margin:0 auto}
-.final-card p{color:rgba(255,255,255,.66);margin-top:16px;font-size:17px;max-width:50ch;
-  margin-left:auto;margin-right:auto}
-.final-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.final-ctas .btn-grad{background:#fff;color:var(--ink)}
-.final-ctas .btn-grad:hover{background:#fff;box-shadow:0 14px 30px -12px rgba(255,255,255,.4)}
-.final-ctas .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.2)}
-.final-ctas .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
-.final-note{color:rgba(255,255,255,.42);font-size:12.5px;margin-top:20px}
-
-/* ── Pied de page ───────────────────────────────────────────── */
-footer{background:rgba(250,250,251,.72);backdrop-filter:blur(2px);
-  -webkit-backdrop-filter:blur(3px);border-top:1px solid var(--line);padding:60px 0 28px}
-.foot-grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:42px}
-.foot-brand p{color:var(--muted);font-size:14px;margin-top:13px;max-width:34ch}
-.foot-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
-.foot-badges span{font-size:11.5px;font-weight:500;color:var(--muted);background:#fff;
-  border:1px solid var(--line);padding:4px 10px;border-radius:999px}
-.foot-col h4{font-size:12.5px;font-weight:600;color:var(--ink);margin:0 0 14px}
-.foot-col a{display:block;color:var(--muted);font-size:14px;padding:5px 0;
-  transition:color .2s var(--ease),transform .2s var(--ease)}
-.foot-col a:hover{color:var(--acc);transform:translateX(3px)}
-.foot-bottom{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);display:flex;
-  justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:12.5px}
-
-/* ── Révélations (n'agissent que si le moteur JS tourne) ────── */
-.rv{transition:opacity .85s var(--ease),transform .85s var(--ease)}
-html.motion .rv{opacity:0;transform:translateY(20px)}
-html.motion .rv.in{opacity:1;transform:none}
-.d1{transition-delay:.07s}.d2{transition-delay:.14s}
-.d3{transition-delay:.21s}.d4{transition-delay:.28s}
-
-/* ── Entrée de section ──────────────────────────────────────────
-   Chaque section arrive comme un bloc : léger recul + montée, puis
-   ses éléments s'égrènent en cascade (délai calculé en JS). */
-html.motion section,html.motion footer{
-  transition:opacity 1s var(--ease),transform 1.05s var(--ease)}
-/* Les sections arrivent alternativement par la gauche et par la droite.
-   Les classes .from-l / .from-r sont posées par le JS (ordre d'apparition). */
-html.motion section.from-l:not(.sec-in),html.motion footer.from-l:not(.sec-in){
-  opacity:0;transform:translateX(-88px)}
-html.motion section.from-r:not(.sec-in),html.motion footer.from-r:not(.sec-in){
-  opacity:0;transform:translateX(88px)}
-html.motion section.sec-in,html.motion footer.sec-in{opacity:1;transform:none}
-
-/* Cascade des enfants : --i est posé par le JS */
-html.motion .stg{opacity:0;transform:translateY(26px);
-  transition:opacity .8s var(--ease),transform .8s var(--ease);
-  transition-delay:calc(var(--i,0) * 70ms)}
-html.motion .sec-in .stg{opacity:1;transform:none}
-
-/* Filet lumineux qui se trace en tête de section */
-html.motion section:not(.hero)::before{
-  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%) scaleX(0);
-  width:min(1160px,92%);height:1px;background:var(--grad);opacity:.5;
-  transform-origin:center;transition:transform 1.1s var(--ease) .12s}
-html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
-#scrollbar{position:fixed;top:0;left:0;height:2.5px;width:0;background:var(--grad);z-index:200}
-
-/* ── Responsive ─────────────────────────────────────────────── */
-@media (max-width:1040px) and (min-width:961px){
-  .price-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr;gap:52px}
-  .hero-visual{order:-1}
-  .feat-grid,.mkt-grid,.steps,.res-grid,.tst-grid,.price-grid{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr 1fr;gap:30px}
-  .nav-links{display:none}
-  .burger{display:flex}
-  section{padding:76px 0}
-  .chip-a{left:0;top:2%}
-  .chip-b{right:0;bottom:3%}
-  .results .wrap{padding:44px 26px}
-}
-@media (max-width:560px){
-  .hero-stats{gap:20px}
-  .hstat .n{font-size:23px}
-  .final-card{padding:50px 22px}
-  .foot-grid{grid-template-columns:1fr}
-  .phone{width:262px}
-  /* Confort tactile : au doigt, une cible fait au moins 44 px */
-  .burger{width:44px;height:44px}
-  .bill-toggle button{padding:12px 20px}
-  .btn{padding:13px 20px}
-  .btn-sm{padding:11px 16px}
-  .hero-ctas .btn,.final-ctas .btn{flex:1 1 auto;justify-content:center}
-  .faq summary{padding:18px}
-  .wrap{padding:0 20px}
-
-  /* Le pied de page aligne douze liens : à 32 px de haut, on en manque
-     régulièrement une au doigt. On les porte à 44 px sans les espacer
-     davantage, la marge venant du remplissage. */
-  .foot-col a{padding:12px 0}
-  .bill-toggle button{padding:14px 20px}
-
-  /* Le logo garde sa taille : c'est sa zone tactile qu'on élargit, avec un
-     pseudo-élément — un remplissage aurait fait grandir l'en-tête. */
-  .logo{position:relative}
-  .logo::after{content:"";position:absolute;inset:-11px -10px}
-
-  /* Deux réflexes de lecture au pouce : jamais de mot coupé en travers,
-     et un titre qui ne se scinde pas n'importe où. */
-  h1,h2,h3{overflow-wrap:break-word}
-  .hero-sub,.sec-head p{text-wrap:pretty}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition-duration:.01ms!important}
-  html.motion .rv{opacity:1;transform:none}
-  html{scroll-behavior:auto}
-}
-
-</style>
+<link rel="stylesheet" href="css/accueil.css?v=1">
     <script src="/js/keepo-mesure.js" defer></script>
 </head>
 <body>
@@ -616,7 +86,7 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
     </div>
   </div>
   <div class="wrap nav">
-    <a href="/" class="logo" aria-label="Accueil KEEPO"><img src="img/logo.png" alt="KEEPO"></a>
+    <a href="/" class="logo" aria-label="Accueil KEEPO"><img src="img/logo.png" alt="" width="34" height="34">KEEPO</a>
     <nav aria-label="Navigation principale">
       <ul class="nav-links">
         <li><a href="#features">Fonctionnalités</a></li>
@@ -644,71 +114,69 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
 <main>
 
 <!-- ════════ HERO ════════ -->
-<section class="hero" aria-labelledby="hero-title" style="padding-top:64px;">
-  <div class="wrap hero-grid">
-    <div>
-      <a class="hero-badge" href="#marketing">
-        <span class="dot"></span> Nouveau — Marketing automatisé inclus dans Pro
-        <svg class="icon" style="font-size:13px;color:var(--green)"><use href="#i-arrow"/></svg>
-      </a>
-      <h1 id="hero-title">Offrez à votre commerce un vrai <span class="grad-text">programme de fidélité</span>.</h1>
-      <p class="hero-sub">Bouchers, coiffeurs, restaurateurs, cavistes… Donnez à vos clients les avantages des grandes enseignes — points, cartes à tampons, récompenses — directement dans leur téléphone. Et <strong>récupérez leur nom et leur e-mail dès la première visite</strong>.</p>
-      <div class="hero-ctas">
-        <a href="connexion.html?role=commercant&amp;tab=register" class="btn btn-grad">Démarrer l'essai gratuit <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a href="demo.html" class="btn btn-ghost">Essayer la démo</a>
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="ruban" data-ruban="cadeau" data-plan="arriere" data-ancre="#tel" data-largeur=".125" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-texte">
+        <a class="hero-badge" href="#marketing">
+          <span class="dot"></span> Nouveau — Marketing automatisé inclus dans Pro
+          <svg class="icon"><use href="#i-arrow"/></svg>
+        </a>
+        <h1 id="hero-title">Offrez à votre commerce un vrai <span class="grad-text">programme de fidélité</span>.</h1>
+        <p class="hero-sub">Bouchers, coiffeurs, restaurateurs, cavistes… Donnez à vos clients les avantages des grandes enseignes — points, cartes à tampons, récompenses — directement dans leur téléphone. Et <strong>récupérez leur nom et leur e‑mail dès la première visite</strong>.</p>
+        <div class="hero-ctas">
+          <a href="connexion.html?role=commercant&amp;tab=register" class="btn btn-grad">Démarrer l'essai gratuit <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a href="demo.html" class="btn btn-ghost">Essayer la démo</a>
+        </div>
+        <div class="hero-proof">
+          <span><svg class="icon"><use href="#i-check"/></svg> Prêt en 2 minutes</span>
+          <span><svg class="icon"><use href="#i-check"/></svg> Sans matériel</span>
+          <span><svg class="icon"><use href="#i-check"/></svg> Notifications sans application</span>
+          <span><svg class="icon"><use href="#i-check"/></svg> 14 jours d'essai, sans carte bancaire</span>
+        </div>
       </div>
-      <div class="hero-proof">
-        <span><svg class="icon"><use href="#i-check"/></svg> Prêt en 2 minutes</span>
-        <span><svg class="icon"><use href="#i-check"/></svg> Sans matériel</span>
-        <span><svg class="icon"><use href="#i-check"/></svg> Notifications sans application</span>
-        <span><svg class="icon"><use href="#i-check"/></svg> 14 jours d'essai, sans carte bancaire</span>
-      </div>
-      <div class="hero-stats">
-        <div class="hstat"><div class="n">2 min</div><div class="l">pour tout configurer</div></div>
-        <div class="hstat"><div class="n">0 €</div><div class="l">de matériel à acheter</div></div>
-        <div class="hstat"><div class="n">14 j</div><div class="l">d'essai offert, sans carte bancaire</div></div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone" id="tel">
+          <i class="p-side gauche"></i><i class="p-side droite"></i>
+          <div class="p-screen">
+            <div class="p-island"></div>
+            <div class="p-statut"><span>9:41</span><i><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x="0" y="0" width="23" height="12" rx="3.6" opacity=".35"/><rect x="1.6" y="1.6" width="19.8" height="8.8" rx="2.3"/><rect x="24.4" y="4" width="2" height="4" rx="1" opacity=".5"/></svg></i></div>
+            <div class="p-head"><div class="p-brand">Mes cartes</div><div class="p-avatar">C</div></div>
+            <div class="p-card">
+              <span class="p-chip">Carte Privilège</span>
+              <div class="p-shop">Café des Artisans</div>
+              <div class="p-pts"><span id="tel-pts">340</span><small>points</small></div>
+              <div class="p-bar"><i></i></div>
+              <div class="p-next"><span class="avant">Plus que <b>60 pts</b> → 1 boisson offerte</span><span class="apres">1 boisson offerte, à retirer</span></div>
+            </div>
+            <div class="p-foot">
+              <div class="p-qr"><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h1v1h-1zM13 0h3v1h-3zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h2v1h-2zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM15 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM13 5h2v1h-2zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM11 8h3v1h-3zM15 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM0 9h4v1h-4zM12 9h1v1h-1zM15 9h2v1h-2zM18 9h2v1h-2zM21 9h1v1h-1zM23 9h2v1h-2zM0 10h2v1h-2zM4 10h1v1h-1zM6 10h2v1h-2zM10 10h1v1h-1zM12 10h4v1h-4zM18 10h1v1h-1zM21 10h2v1h-2zM24 10h1v1h-1zM0 11h5v1h-5zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h2v1h-2zM20 11h2v1h-2zM3 12h1v1h-1zM6 12h1v1h-1zM13 12h4v1h-4zM18 12h2v1h-2zM24 12h1v1h-1zM2 13h3v1h-3zM9 13h1v1h-1zM13 13h4v1h-4zM18 13h2v1h-2zM23 13h2v1h-2zM0 14h2v1h-2zM3 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h2v1h-2zM15 14h2v1h-2zM18 14h1v1h-1zM21 14h2v1h-2zM24 14h1v1h-1zM3 15h2v1h-2zM7 15h1v1h-1zM13 15h1v1h-1zM15 15h3v1h-3zM19 15h3v1h-3zM0 16h3v1h-3zM5 16h2v1h-2zM8 16h6v1h-6zM16 16h5v1h-5zM23 16h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM8 18h3v1h-3zM12 18h3v1h-3zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h3v1h-3zM14 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM13 20h8v1h-8zM23 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h1v1h-1zM13 21h5v1h-5zM20 21h1v1h-1zM22 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM19 22h3v1h-3zM23 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM19 23h2v1h-2zM0 24h7v1h-7zM8 24h6v1h-6zM16 24h3v1h-3zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg></div>
+              <div class="p-scan"><b>Présentez ce code</b>à votre commerçant pour cumuler vos points</div>
+            </div>
+            <div class="p-suite"></div>
+            <div class="p-home"></div>
+          </div>
+        </div>
+        <div class="chip-float chip-a">
+          <span class="n">0 €</span>
+          <span class="t">gratuit<br>pour vos clients</span>
+        </div>
+        <div class="chip-float chip-b">
+          <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span>
+          <span class="t"><b>+60 points crédités</b><span>Café des Artisans · à l'instant</span></span>
+        </div>
       </div>
     </div>
 
-    <div class="hero-visual" aria-hidden="true">
-      <div class="phone">
-        <i class="p-side gauche"></i><i class="p-side droite"></i>
-        <div class="p-screen">
-        <div class="p-island"></div>
-        <div class="p-head">
-          <div class="p-brand"><i></i>KEEPO</div>
-          <div class="p-avatar"></div>
-        </div>
-        <div class="p-card">
-          <span class="p-chip">Carte Privilège</span>
-          <div class="p-shop">Café des Artisans</div>
-          <div class="p-pts">340<small>points</small></div>
-          <div class="p-bar"><i></i></div>
-          <div class="p-next">Plus que <b>60 pts</b> → 1 boisson offerte</div>
-          <div class="p-foot">
-            <div class="p-qr">
-              <span></span><span class="o"></span><span></span><span></span><span class="o"></span>
-              <span class="o"></span><span></span><span class="o"></span><span></span><span></span>
-              <span></span><span class="o"></span><span></span><span class="o"></span><span></span>
-              <span class="o"></span><span></span><span class="o"></span><span></span><span class="o"></span>
-              <span></span><span></span><span class="o"></span><span></span><span></span>
-            </div>
-            <div class="p-scan"><b>Présentez ce code</b>à votre commerçant pour cumuler vos points</div>
-          </div>
-        </div>
-        <div class="p-home"></div>
-        </div>
-      </div>
-      <div class="chip-float chip-a">
-        <span class="n">0 €</span>
-        <span class="t">gratuit<br>pour vos clients</span>
-      </div>
-      <div class="chip-float chip-b">
-        <span class="ok">✓</span>
-        <span class="t"><b>+1 tampon crédité</b><span>Café des Artisans · à l'instant</span></span>
-      </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">2 min</div><div class="l">pour tout configurer</div></div>
+      <div class="hstat"><div class="n">0 €</div><div class="l">de matériel à acheter</div></div>
+      <div class="hstat"><div class="n">14 j</div><div class="l">d'essai offert, sans carte bancaire</div></div>
     </div>
   </div>
+  <canvas class="ruban devant" data-ruban="cadeau" data-plan="avant" data-ombre data-ancre="#tel" data-largeur=".125" aria-hidden="true"></canvas>
 </section>
 
 <!-- ════════ BANDE DE CONFIANCE ════════ -->
@@ -722,43 +190,6 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
 </div>
 
 <!-- ════════ KEEPO, C'EST QUOI ════════ -->
-<style>
-  /* Avant les fonctionnalités, la définition. Un commerçant qui ne sait pas
-     encore ce qu'on lui vend se méfie de tout le reste de la page. */
-  .cq-duo{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; max-width:960px; margin:0 auto }
-  .cq-carte{ background:rgba(255,255,255,.9); border:1px solid var(--line); border-radius:var(--r-lg); padding:26px 26px 24px }
-  .cq-carte h3{ font-size:18px; margin-bottom:16px }
-  .cq-carte ul, .cq-pas ul{ list-style:none; margin:0; padding:0; display:grid; gap:12px }
-  .cq-carte li{ display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.5; color:var(--ink-2) }
-  .cq-carte li .icon{ flex:none; margin-top:4px; color:#1FA5A8 }
-  .cq-carte b, .cq-exemple b, .cq-pas b{ color:var(--ink); font-weight:650 }
-  .cq-exemple{ max-width:960px; margin:18px auto 0; padding:22px 26px; border-radius:var(--r-lg);
-               background:var(--grad-soft); border:1px solid var(--line) }
-  .cq-label{ margin:0 0 8px; font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
-  .cq-exemple .cq-texte{ margin:0; font-size:16px; line-height:1.62; color:var(--ink-2); max-width:72ch; text-wrap:pretty }
-  .cq-pas{ max-width:960px; margin:30px auto 0; padding:0 4px }
-  .cq-pas ul{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px 32px }
-  .cq-commerces{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; max-width:960px; margin:0 auto 22px }
-  .cq-commerces figure{ margin:0; position:relative; aspect-ratio:3/4; border-radius:var(--r-lg); overflow:hidden; background:var(--bg-2) }
-  .cq-commerces img{ width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease) }
-  .cq-commerces figure:hover img{ transform:scale(1.04) }
-  .cq-commerces figcaption{ position:absolute; left:10px; bottom:10px; padding:5px 11px; border-radius:999px;
-    background:rgba(255,255,255,.93); color:var(--ink); font-size:13px; font-weight:600 }
-  .cq-exemple.avec-photo{ display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); gap:24px; align-items:center }
-  .cq-exemple .cq-photo{ margin:0; aspect-ratio:4/3; border-radius:12px; overflow:hidden }
-  .cq-exemple .cq-photo img{ width:100%; height:100%; object-fit:cover }
-  .cq-pas li{ position:relative; padding-left:24px; font-size:15px; line-height:1.5; color:var(--ink-2) }
-  .cq-pas li::before, .cq-pas li::after{ content:""; position:absolute; left:3px; top:.72em; width:11px; height:2px;
-                                         border-radius:2px; background:var(--muted); transform:rotate(45deg) }
-  .cq-pas li::after{ transform:rotate(-45deg) }
-  @media (max-width:760px){
-    .cq-duo, .cq-pas ul{ grid-template-columns:1fr }
-  .cq-commerces{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px }
-  .cq-exemple.avec-photo{ grid-template-columns:1fr; gap:16px }
-  .cq-exemple .cq-photo{ aspect-ratio:16/9 }
-    .cq-carte, .cq-exemple{ padding:20px }
-  }
-</style>
 <section id="cest-quoi" aria-labelledby="cq-title">
   <div class="wrap">
     <div class="sec-head center rv">
@@ -770,20 +201,21 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
     <!-- Photos Unsplash : des commerces, jamais des visages ni des enseignes réelles,
          pour ne laisser croire à personne qu'il s'agit de clients KEEPO. -->
     <div class="cq-commerces rv" aria-label="Pour tous les commerces de quartier">
-      <figure><img src="img/photos/commerce-boulangerie.webp" alt="Croissants en vitrine d'une boulangerie" loading="lazy" decoding="async"><figcaption>Boulangerie</figcaption></figure>
-      <figure><img src="img/photos/commerce-coiffeur.webp" alt="Fauteuils et miroirs d'un salon de coiffure" loading="lazy" decoding="async"><figcaption>Coiffeur</figcaption></figure>
-      <figure><img src="img/photos/commerce-cafe.webp" alt="Un barista verse un latte au comptoir" loading="lazy" decoding="async"><figcaption>Café</figcaption></figure>
-      <figure><img src="img/photos/commerce-fleuriste.webp" alt="Bouquets de fleurs devant une boutique" loading="lazy" decoding="async"><figcaption>Fleuriste</figcaption></figure>
+      <figure><img src="img/photos/commerce-boulangerie.webp" alt="Croissants en vitrine d'une boulangerie" loading="lazy" decoding="async"><span class="cq-tampons" aria-hidden="true"><i class=p></i><i class=p></i><i class=p></i><i class=p></i><i class=p></i><i></i><i></i></span><figcaption>Boulangerie</figcaption></figure>
+      <figure><img src="img/photos/commerce-coiffeur.webp" alt="Fauteuils et miroirs d'un salon de coiffure" loading="lazy" decoding="async"><span class="cq-tampons" aria-hidden="true"><i class=p></i><i class=p></i><i class=p></i><i></i><i></i><i></i><i></i></span><figcaption>Coiffeur</figcaption></figure>
+      <figure><img src="img/photos/commerce-cafe.webp" alt="Un barista verse un latte au comptoir" loading="lazy" decoding="async"><span class="cq-tampons" aria-hidden="true"><i class=p></i><i class=p></i><i class=p></i><i class=p></i><i class=p></i><i class=p></i><i></i></span><figcaption>Café</figcaption></figure>
+      <figure><img src="img/photos/commerce-fleuriste.webp" alt="Bouquets de fleurs devant une boutique" loading="lazy" decoding="async"><span class="cq-tampons" aria-hidden="true"><i class=p></i><i class=p></i><i class=p></i><i class=p></i><i></i><i></i><i></i></span><figcaption>Fleuriste</figcaption></figure>
     </div>
 
     <div class="cq-duo">
+      <div class="cq-lien" aria-hidden="true"><svg class="icon"><use href="#i-qr"/></svg></div>
       <article class="cq-carte rv d1">
         <h3>Ce que vous avez, vous</h3>
         <ul>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Un <b>tableau de bord</b>, sur votre téléphone ou votre ordinateur</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Votre <b>smartphone comme scanner</b> : aucun terminal à acheter</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Un <b>QR code à imprimer</b> et à poser sur le comptoir</span></li>
-          <li><svg class="icon"><use href="#i-check"/></svg><span>La liste de vos clients : <b>nom, e-mail, visites</b></span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span>La liste de vos clients : <b>nom, e‑mail, visites</b></span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Un <b>abonnement</b> dès 24,90&nbsp;€ par mois, sans engagement</span></li>
         </ul>
       </article>
@@ -801,9 +233,10 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
 
     <div class="cq-exemple avec-photo rv">
       <figure class="cq-photo"><img src="img/photos/exemple-boulangerie.webp" alt="Vitrine de pains et de viennoiseries" loading="lazy" decoding="async"></figure>
-      <div>
+      <div class="cq-dit">
       <p class="cq-label">Un exemple</p>
       <p class="cq-texte">Une boulangerie fixe « 10 baguettes = 1 viennoiserie offerte ». À chaque achat, la boulangère scanne le téléphone du client : <b>un tampon s'ajoute</b>. Au dixième, le client est prévenu, affiche le code de sa récompense sur sa carte, la boulangère le valide, et il repart avec sa viennoiserie.</p>
+      <div class="cq-dix" aria-hidden="true"><i style="--n:0"><svg class="icon"><use href="#i-check"/></svg></i><i style="--n:1"><svg class="icon"><use href="#i-check"/></svg></i><i style="--n:2"><svg class="icon"><use href="#i-check"/></svg></i><i style="--n:3"><svg class="icon"><use href="#i-check"/></svg></i><i style="--n:4"><svg class="icon"><use href="#i-check"/></svg></i><i style="--n:5"><svg class="icon"><use href="#i-check"/></svg></i><i style="--n:6"><svg class="icon"><use href="#i-check"/></svg></i><i style="--n:7"><svg class="icon"><use href="#i-check"/></svg></i><i style="--n:8"><svg class="icon"><use href="#i-check"/></svg></i><i><svg class="icon"><use href="#i-gift"/></svg></i></div>
       </div>
     </div>
 
@@ -811,10 +244,10 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
       <p class="cq-label">Ce que KEEPO n'est pas</p>
       <ul>
         <li><b>Pas une application</b> que vos clients doivent télécharger.</li>
-        <li><b>Pas un moyen de paiement</b> : vos clients paient comme d'habitude, KEEPO ne touche pas à vos ventes.</li>
-        <li><b>Pas de commission</b> : vous payez l'abonnement, rien d'autre.</li>
+        <li><b>Pas un moyen de paiement</b> vos clients paient comme d'habitude, KEEPO ne touche pas à vos ventes.</li>
+        <li><b>Pas de commission</b> vous payez l'abonnement, rien d'autre.</li>
         <li><b>Pas de matériel</b> à acheter, ni d'installation.</li>
-        <li><b>Pas d'engagement</b> : vous arrêtez quand vous voulez, depuis vos Réglages.</li>
+        <li><b>Pas d'engagement</b> vous arrêtez quand vous voulez, depuis vos Réglages.</li>
       </ul>
     </div>
   </div>
@@ -830,7 +263,11 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
     </div>
     <div class="feat-grid">
       <article class="feat rv d1">
-        <div class="feat-ico"><svg class="icon"><use href="#i-qr"/></svg></div>
+        <div class="vig" aria-hidden="true">
+          <div class="v-carte"><b>Votre enseigne</b><span>Carte de fidélité</span><div class="v-pts"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i></div></div>
+          <div class="v-notif"><img src="img/icon-192.png" alt="" width="38" height="38" loading="lazy"><span><b>Votre récompense est prête</b>Présentez votre carte au comptoir</span></div>
+        </div>
+        <div class="feat-corps">
         <h3>La carte, toujours dans leur poche</h3>
         <p>Fini la carte introuvable au fond du sac : votre client ouvre KEEPO depuis son écran d'accueil et présente son QR code personnel.
            <b>Et il est prévenu dans son téléphone dès que sa récompense est prête</b> — sans avoir rien installé.</p>
@@ -839,30 +276,40 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
           <li><svg class="icon"><use href="#i-check"/></svg><span>Raccourci magique sur l'écran d'accueil</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span><b>Notifications</b> quand sa récompense est atteinte</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Points ou carte à tampons, au choix</span></li>
-          <li><svg class="icon"><use href="#i-check"/></svg><span>Apple Wallet &amp; Google Wallet<span class="tag-soon">BIENTÔT</span></span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span>Apple Wallet &amp; Google Wallet <span class="tag-soon">BIENTÔT</span></span></li>
         </ul>
+        </div>
       </article>
       <article class="feat rv d2">
-        <div class="feat-ico"><svg class="icon"><use href="#i-bolt"/></svg></div>
+        <div class="vig" aria-hidden="true">
+          <div class="v-viseur"><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h1v1h-1zM13 0h3v1h-3zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h2v1h-2zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM15 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM13 5h2v1h-2zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM11 8h3v1h-3zM15 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM0 9h4v1h-4zM12 9h1v1h-1zM15 9h2v1h-2zM18 9h2v1h-2zM21 9h1v1h-1zM23 9h2v1h-2zM0 10h2v1h-2zM4 10h1v1h-1zM6 10h2v1h-2zM10 10h1v1h-1zM12 10h4v1h-4zM18 10h1v1h-1zM21 10h2v1h-2zM24 10h1v1h-1zM0 11h5v1h-5zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h2v1h-2zM20 11h2v1h-2zM3 12h1v1h-1zM6 12h1v1h-1zM13 12h4v1h-4zM18 12h2v1h-2zM24 12h1v1h-1zM2 13h3v1h-3zM9 13h1v1h-1zM13 13h4v1h-4zM18 13h2v1h-2zM23 13h2v1h-2zM0 14h2v1h-2zM3 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h2v1h-2zM15 14h2v1h-2zM18 14h1v1h-1zM21 14h2v1h-2zM24 14h1v1h-1zM3 15h2v1h-2zM7 15h1v1h-1zM13 15h1v1h-1zM15 15h3v1h-3zM19 15h3v1h-3zM0 16h3v1h-3zM5 16h2v1h-2zM8 16h6v1h-6zM16 16h5v1h-5zM23 16h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM8 18h3v1h-3zM12 18h3v1h-3zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h3v1h-3zM14 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM13 20h8v1h-8zM23 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h1v1h-1zM13 21h5v1h-5zM20 21h1v1h-1zM22 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM19 22h3v1h-3zM23 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM19 23h2v1h-2zM0 24h7v1h-7zM8 24h6v1h-6zM16 24h3v1h-3zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg><svg class="v-coins" viewBox="0 0 164 164"><path d="M2 40V26A24 24 0 0 1 26 2H40M124 2H138A24 24 0 0 1 162 26V40M162 124V138A24 24 0 0 1 138 162H124M40 162H26A24 24 0 0 1 2 138V124"/></svg></div>
+          <div class="v-credit"><svg class="icon"><use href="#i-check"/></svg> +24 points crédités</div>
+        </div>
+        <div class="feat-corps">
         <h3>Vous scannez, en une seconde</h3>
         <p>Votre propre smartphone (ou celui de votre équipe) devient le scanner. Vous flashez le code du client : ses points sont crédités instantanément.</p>
         <ul>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Aucun risque de triche — c'est vous qui scannez</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Notification immédiate côté client</span></li>
-          <li><svg class="icon"><use href="#i-check"/></svg><span>Mode caisse tablette, protégé par PIN<span class="tag-pro">PRO</span></span></li>
-          <li><svg class="icon"><use href="#i-check"/></svg><span>Multi-serveurs pour toute l'équipe<span class="tag-pro">PRO</span></span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span>Mode caisse tablette, protégé par PIN <span class="tag-pro">PRO</span></span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span>Multi-serveurs pour toute l'équipe <span class="tag-pro">PRO</span></span></li>
         </ul>
+        </div>
       </article>
       <article class="feat rv d3">
-        <div class="feat-ico"><svg class="icon"><use href="#i-chart"/></svg></div>
+        <div class="vig" aria-hidden="true">
+          <div class="v-fichier"><div class="v-ligne"><em style="--c:#5A32A0">NB</em><span>Nadia B.<small>14 visites</small></span><u style="--l:92%"></u></div><div class="v-ligne"><em style="--c:#3F63A4">HL</em><span>Hugo L.<small>11 visites</small></span><u style="--l:74%"></u></div><div class="v-ligne"><em style="--c:#1FA5A8">IM</em><span>Inès M.<small>8 visites</small></span><u style="--l:55%"></u></div><div class="v-ligne"><em style="--c:#7D6BC0">PG</em><span>Paul G.<small>5 visites</small></span><u style="--l:36%"></u></div></div>
+        </div>
+        <div class="feat-corps">
         <h3>Chaque scan enrichit votre fichier client</h3>
-        <p>Nom, e-mail, visites, habitudes : votre tableau de bord vous dit qui sont vos meilleurs clients — et comment les faire revenir.</p>
+        <p>Nom, e‑mail, visites, habitudes : votre tableau de bord vous dit qui sont vos meilleurs clients — et comment les faire revenir.</p>
         <ul>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Suivi automatique des visites</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Historique complet des transactions</span></li>
-          <li><svg class="icon"><use href="#i-check"/></svg><span>Statistiques avancées &amp; prédictives<span class="tag-pro">PRO</span></span></li>
-          <li><svg class="icon"><use href="#i-check"/></svg><span>Export complet du fichier clients (RGPD)<span class="tag-pro">PRO</span></span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span>Statistiques avancées &amp; prédictives <span class="tag-pro">PRO</span></span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span>Export complet du fichier clients (RGPD) <span class="tag-pro">PRO</span></span></li>
         </ul>
+        </div>
       </article>
     </div>
   </div>
@@ -877,40 +324,40 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
       <p class="mkt-sub">Une carte de fidélité enregistre des points. <strong>KEEPO Pro va beaucoup plus loin</strong> : il relance, récompense et fait revenir vos clients tout seul — pendant que vous tenez votre commerce.</p>
     </div>
     <div class="mkt-grid">
-      <article class="mkt-card rv d1">
-        <div class="mkt-ico"><svg class="icon"><use href="#i-refresh"/></svg></div>
+      <article class="mkt-card large d1">
+        <div class="mkt-ico" aria-hidden="true"><div class="m-relance"><div class="m-mail"><svg class="icon"><use href="#i-mail"/></svg> On ne vous a pas vu depuis 30 jours</div><div class="m-fil"><i style="--h:52%"></i><i style="--h:70%"></i><i style="--h:44%"></i><i style="--h:82%"></i><i style="--h:61%"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="r" style="--h:58%"></i><i class="r" style="--h:74%"></i><i class="r" style="--h:90%"></i><i class="r" style="--h:82%"></i></div><div class="m-leg"><span>Ses visites</span><span>Il revient</span></div></div></div>
         <h3>Relances automatiques</h3>
-        <p>Un client n'est pas revenu depuis 30 jours ? Il reçoit un e-mail personnalisé — sans que vous ne fassiez rien.</p>
+        <p>Un client n'est pas revenu depuis 30 jours ? Il reçoit un e‑mail personnalisé — sans que vous ne fassiez rien.</p>
       </article>
-      <article class="mkt-card rv d2">
-        <div class="mkt-ico"><svg class="icon"><use href="#i-users"/></svg></div>
-        <h3>Parrainage</h3>
-        <p>Vos clients invitent leurs amis : les deux gagnent des points. Le bouche-à-oreille qui se récompense tout seul.</p>
-      </article>
-      <article class="mkt-card rv d3">
-        <div class="mkt-ico"><svg class="icon"><use href="#i-cake"/></svg></div>
-        <h3>Cadeau d'anniversaire</h3>
-        <p>Le jour J, votre client reçoit un bonus automatique. La petite attention qui crée l'attachement.</p>
-      </article>
-      <article class="mkt-card rv d1">
-        <div class="mkt-ico"><svg class="icon"><use href="#i-wheel"/></svg></div>
+      <article class="mkt-card d2">
+        <div class="mkt-ico" aria-hidden="true"><div class="m-roue"><svg viewBox="-108 -108 216 216"><circle r="107" fill="#fff"/><path d="M0 0L0.00 -100.00A100 100 0 0 1 86.60 -50.00z" fill="#5A32A0"/><path d="M0 0L86.60 -50.00A100 100 0 0 1 86.60 50.00z" fill="#8A73CC"/><path d="M0 0L86.60 50.00A100 100 0 0 1 0.00 100.00z" fill="#3F63A4"/><path d="M0 0L0.00 100.00A100 100 0 0 1 -86.60 50.00z" fill="#8FB0DA"/><path d="M0 0L-86.60 50.00A100 100 0 0 1 -86.60 -50.00z" fill="#1FA5A8"/><path d="M0 0L-86.60 -50.00A100 100 0 0 1 -0.00 -100.00z" fill="#8FD6D6"/><circle r="25" fill="#fff"/><circle r="9" fill="#0D0D11"/></svg></div></div>
         <h3>Roue de la fortune</h3>
         <p>Après quelques visites, vos clients tentent leur chance et gagnent un lot. Le jeu qui donne envie de revenir.</p>
       </article>
-      <article class="mkt-card rv d2">
-        <div class="mkt-ico"><svg class="icon"><use href="#i-crown"/></svg></div>
+      <article class="mkt-card d1">
+        <div class="mkt-ico" aria-hidden="true"><div class="m-duo"><em>LF</em><span><b>+50 pts</b></span><em>TM</em></div></div>
+        <h3>Parrainage</h3>
+        <p>Vos clients invitent leurs amis : les deux gagnent des points. Le bouche-à-oreille qui se récompense tout seul.</p>
+      </article>
+      <article class="mkt-card d2">
+        <div class="mkt-ico" aria-hidden="true"><div class="m-jour"><b>Avril</b><span>12</span><svg class="icon"><use href="#i-cake"/></svg></div></div>
+        <h3>Cadeau d'anniversaire</h3>
+        <p>Le jour J, votre client reçoit un bonus automatique. La petite attention qui crée l'attachement.</p>
+      </article>
+      <article class="mkt-card d3">
+        <div class="mkt-ico" aria-hidden="true"><div class="m-vip"><i style="--h:92px;--c:linear-gradient(180deg,#B9C0CF,#8E97AB)"><svg class="icon"><use href="#i-star"/></svg></i><i style="--h:134px;--c:linear-gradient(180deg,#5A32A0,#4456A6)"><svg class="icon"><use href="#i-crown"/></svg></i><i style="--h:68px;--c:linear-gradient(180deg,#5CC4C6,#1FA5A8)"><svg class="icon"><use href="#i-star"/></svg></i></div></div>
         <h3>Niveaux VIP</h3>
         <p>Vos meilleurs clients montent en niveau et débloquent des avantages exclusifs. Le statut qui fidélise.</p>
       </article>
-      <article class="mkt-card rv d3">
-        <div class="mkt-ico"><svg class="icon"><use href="#i-star"/></svg></div>
+      <article class="mkt-card demi d1">
+        <div class="mkt-ico" aria-hidden="true"><div class="m-avis"><div><svg class="icon" style="--n:0"><use href="#i-star"/></svg><svg class="icon" style="--n:1"><use href="#i-star"/></svg><svg class="icon" style="--n:2"><use href="#i-star"/></svg><svg class="icon" style="--n:3"><use href="#i-star"/></svg><svg class="icon" style="--n:4"><use href="#i-star"/></svg></div></div></div>
         <h3>Avis Google automatiques</h3>
         <p>Quelques minutes après l'achat, vos clients satisfaits sont invités à vous noter. Votre réputation grandit seule.</p>
       </article>
-    </div>
-    <div class="mkt-foot rv">
-      <p>＋ <strong>Campagnes e-mail</strong> vers tout votre fichier client en un clic, et automatisations sur-mesure.</p>
+      <div class="mkt-foot">
+      <p>＋ <strong>Campagnes e‑mail</strong> vers tout votre fichier client en un clic, et automatisations sur‑mesure.</p>
       <a href="connexion.html?role=commercant&amp;tab=register" class="btn btn-grad">Activer le marketing Pro <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -924,6 +371,7 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
       <p>Pas d'installation, pas de formation, pas de matériel. Trois étapes et c'est parti.</p>
     </div>
     <div class="steps">
+      <svg class="steps-fil" viewBox="0 0 1000 76" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop stop-color="#5A32A0"/><stop offset=".5" stop-color="#3F63A4"/><stop offset="1" stop-color="#1FA5A8"/></linearGradient></defs><path pathLength="1" d="M30 38C120 38 150 6 215 20S300 62 380 38C460 14 490 2 560 22S640 66 730 38"/></svg>
       <article class="step rv d1">
         <div class="num">1</div>
         <h3>Créez votre carte en 2 minutes</h3>
@@ -932,7 +380,7 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
       <article class="step rv d2">
         <div class="num">2</div>
         <h3>Vos clients scannent le QR du comptoir</h3>
-        <p>Leur carte apparaît dans leur téléphone — et vous, vous récupérez leur nom et leur e-mail dès la première visite.</p>
+        <p>Leur carte apparaît dans leur téléphone — et vous, vous récupérez leur nom et leur e‑mail dès la première visite.</p>
       </article>
       <article class="step rv d3">
         <div class="num">3</div>
@@ -942,9 +390,16 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
     </div>
 
     <figure class="apercu rv">
-      <img src="img/apercu-tableau-de-bord.png" width="515" height="641"
-           alt="Le tableau de bord KEEPO affiché sur un téléphone : vue d'ensemble du programme de fidélité d'un commerce"
-           loading="lazy" decoding="async">
+      <div class="apercu-scene">
+        <div class="apercu-ecran">
+          <div class="apercu-barre" aria-hidden="true"><i></i><i></i><i></i><span>keepo.eu</span></div>
+          <img src="img/apercu-tableau-de-bord.webp" width="2240" height="1400"
+               alt="Le tableau de bord KEEPO : membres actifs, points émis, panier moyen et activité récente d'un commerce (exemple)"
+               loading="lazy" decoding="async">
+        </div>
+        <div class="apercu-tel"><img src="img/apercu-carte-client.webp" width="780" height="1688"
+             alt="Les cartes de fidélité d'un client, dans son téléphone (exemple)" loading="lazy" decoding="async"></div>
+      </div>
       <figcaption>
         <b>Et vous suivez tout depuis votre poche</b>
         Membres actifs, points émis, récompenses réclamées : le programme se pilote
@@ -968,6 +423,7 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
       <div class="res rv d3"><div class="n">1 scan</div><div class="l">pour cumuler et fidéliser</div></div>
       <div class="res rv d4"><div class="n">0,83 €</div><div class="l">par jour pour la formule Smart</div></div>
     </div>
+    <div class="calc rv" aria-hidden="true"><span>8 clients</span> × <span>15 €</span> × <span>30 % de marge</span> = <span class="fin">36 € par mois</span></div>
     <p class="res-note rv">Un exemple : <b>8 clients</b> qui reviennent une fois de plus par mois avec un panier de 15&nbsp;€, c'est 120&nbsp;€ de chiffre d'affaires en plus. Avec 30&nbsp;% de marge, il vous reste 36&nbsp;€ : plus que le prix de Smart (24,90&nbsp;€). Refaites le calcul avec votre panier moyen et votre marge.</p>
   </div>
 </section>
@@ -982,16 +438,16 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
     </div>
     <div class="tst-grid">
       <article class="tst rv d1">
-        <svg class="icon" style="font-size:30px;margin-bottom:14px;color:var(--acc)"><use href="#i-hand"/></svg>
-        <p><strong style="font-family:var(--font-d);font-size:16px;color:var(--ink);display:block;margin-bottom:8px;">Accompagnement direct</strong>KEEPO est porté par son fondateur, pas par un centre d'appels. On configure votre carte avec vous, et on répond vite.</p>
+        <svg class="icon"><use href="#i-hand"/></svg>
+        <p><strong>Accompagnement direct</strong>KEEPO est porté par son fondateur, pas par un centre d'appels. On configure votre carte avec vous, et on répond vite.</p>
       </article>
       <article class="tst rv d2">
-        <svg class="icon" style="font-size:30px;margin-bottom:14px;color:var(--acc)"><use href="#i-pin"/></svg>
-        <p><strong style="font-family:var(--font-d);font-size:16px;color:var(--ink);display:block;margin-bottom:8px;">Pensé pour le commerce local</strong>Un outil simple, fait pour le comptoir : sans matériel, sans jargon, prêt en quelques minutes.</p>
+        <svg class="icon"><use href="#i-pin"/></svg>
+        <p><strong>Pensé pour le commerce local</strong>Un outil simple, fait pour le comptoir : sans matériel, sans jargon, prêt en quelques minutes.</p>
       </article>
       <article class="tst rv d3">
-        <svg class="icon" style="font-size:30px;margin-bottom:14px;color:var(--acc)"><use href="#i-chat"/></svg>
-        <p><strong style="font-family:var(--font-d);font-size:16px;color:var(--ink);display:block;margin-bottom:8px;">Votre avis façonne KEEPO</strong>En arrivant tôt, vos retours orientent les prochaines fonctionnalités. Vous construisez l'outil avec nous.</p>
+        <svg class="icon"><use href="#i-chat"/></svg>
+        <p><strong>Votre avis façonne KEEPO</strong>En arrivant tôt, vos retours orientent les prochaines fonctionnalités. Vous construisez l'outil avec nous.</p>
       </article>
     </div>
     <div class="qui rv">
@@ -1002,89 +458,18 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
   </div>
 </section>
 
-<style>
-  /* Qui est derrière KEEPO : pas de visage, mais une entreprise située et
-     joignable. Même matière que les cartes .tst voisines. */
-  .qui{ max-width:680px; margin:28px auto 0; padding:24px 26px; text-align:center;
-        background:rgba(255,255,255,.94); border:1px solid var(--line); border-radius:var(--r-lg) }
-  .qui h3{ margin:0 0 8px; font-family:var(--font-d); font-size:17px; color:var(--ink); text-wrap:balance }
-  .qui p{ margin:0; font-size:15.5px; line-height:1.6; color:var(--ink-2); text-wrap:pretty }
-  .qui .qui-bas{ margin-top:12px; font-size:13.5px; color:var(--muted) }
-  .qui a{ color:var(--ink-2); text-underline-offset:3px }
-</style>
-
-<style>
-  /* ══════════════════════════════════════════════════════════════
-     L'offre fondateur
-
-     Dix places, pas cent. À zéro client, annoncer cent places annonce
-     surtout qu'on n'a personne — et la rareté ne convainc que là où la
-     demande se voit déjà.
-
-     La remise n'achète pas du volume, elle achète ce qui manque vraiment
-     à ce stade : des noms, des logos, et quelqu'un qui dit ce qui cloche.
-     Le plafond de dix est tenu par Stripe (max_redemptions sur le code),
-     pas par un compteur qu'il faudrait maintenir et qui pourrait mentir.
-     ══════════════════════════════════════════════════════════════ */
-  .fondateur{
-    position:relative; margin:0 auto 40px; max-width:760px;
-    padding:30px clamp(22px,4vw,38px);
-    border-radius:20px; border:1px solid var(--line-2);
-    background:var(--card);
-    box-shadow:0 18px 44px -26px rgba(13,13,17,.34);
-  }
-  .fondateur::before{
-    content:""; position:absolute; left:0; right:0; top:0; height:4px;
-    border-radius:20px 20px 0 0;
-    background:linear-gradient(90deg,#5B3AA0,#16B8C4);
-  }
-  .fondateur .f-tag{
-    display:inline-block; margin:0 0 12px; padding:4px 11px; border-radius:999px;
-    font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
-    color:#fff; background:linear-gradient(90deg,#5B3AA0,#16B8C4);
-  }
-  .fondateur h3{
-    margin:0 0 10px; font-size:clamp(22px,3.4vw,29px); line-height:1.18;
-    letter-spacing:-.6px; color:var(--ink);
-  }
-  .fondateur > p{ margin:0 0 20px; color:var(--muted); line-height:1.62; font-size:15.5px }
-  /* Une liste qui tombe sans être annoncée se lit comme un contrat. Annoncée,
-     elle se lit comme un échange. */
-  .fondateur .f-intro{ margin:0 0 12px; color:var(--ink); font-weight:650; font-size:15.5px }
-  .fondateur .f-note{ margin:0 0 20px; color:var(--muted); font-size:14px; line-height:1.55 }
-  .fondateur .f-note b{ color:var(--ink-2) }
-  .fondateur ul{ margin:0 0 20px; padding:0; list-style:none; display:grid; gap:9px }
-  .fondateur li{
-    display:flex; gap:10px; align-items:flex-start;
-    font-size:14.5px; line-height:1.5; color:var(--ink-2);
-  }
-  .fondateur li b{ color:var(--ink) }
-  .fondateur li::before{
-    content:"→"; flex:none; color:var(--acc); font-weight:700; line-height:1.5;
-  }
-  .fondateur .f-bas{
-    display:flex; flex-wrap:wrap; align-items:center; gap:12px;
-    padding-top:18px; border-top:1px solid var(--line);
-  }
-  .fondateur code{
-    padding:7px 13px; border-radius:9px; border:1px dashed var(--line-2);
-    background:#F7F7FA; font-family:ui-monospace,Menlo,Consolas,monospace;
-    font-size:14px; font-weight:700; letter-spacing:.09em; color:var(--acc-ink);
-  }
-  .fondateur .f-bas span{ font-size:13.5px; color:var(--muted); line-height:1.5 }
-</style>
-
 <!-- ════════ TARIFS ════════ -->
-<section id="pricing" aria-labelledby="pricing-title" style="padding-top:90px;">
+<section id="pricing" aria-labelledby="pricing-title">
   <div class="wrap">
     <div class="sec-head center rv">
       <div class="eyebrow">Tarifs</div>
       <h2 id="pricing-title">Un tarif simple, sans engagement</h2>
       <p>14 jours d'essai complet, sans carte bancaire · ou -20&nbsp;% sur vos 3 premiers mois si vous payez tout de suite · sans engagement.</p>
-      <p style="font-size:13.5px;opacity:.72;margin-top:6px;">TVA non applicable, article 293 B du CGI — le montant affiché est celui qui est prélevé.</p>
+      <p class="tva">TVA non applicable, article 293 B du CGI — le montant affiché est celui qui est prélevé.</p>
     </div>
 
     <div class="fondateur rv">
+      <div class="f-corps">
       <span class="f-tag">Offre fondateur · 10 places</span>
       <h3>Les dix premiers commerces obtiennent&nbsp;−50&nbsp;% la première année.</h3>
       <p>
@@ -1099,7 +484,9 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
         <li><span><b>Un appel par mois</b> pour dire ce qui vous manque</span></li>
       </ul>
       <p class="f-note">Le tarif réduit reste acquis <b>douze mois</b>, même si vous changez de formule.</p>
+      </div>
       <div class="f-bas">
+        <em aria-hidden="true">−50&nbsp;%</em>
         <code>FONDATEUR</code>
         <span>
           À saisir au moment du paiement. Dix codes, pas un de plus&nbsp;—
@@ -1143,7 +530,7 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
           <li><svg class="icon"><use href="#i-check"/></svg><span>Points <b>et</b> cartes à tampons</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Scanner QR sur votre smartphone</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Tableau de bord &amp; fichier client</span></li>
-          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Campagnes e-mail</b> vers vos clients</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Campagnes e‑mail</b> vers vos clients</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>QR de comptoir HD inclus</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Passage en Pro en 1 clic</span></li>
         </ul>
@@ -1161,7 +548,7 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
           <li><svg class="icon"><use href="#i-check"/></svg><span><b>Programme marketing complet</b> : relances, parrainage, anniversaires, roue, VIP</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span><b>Clients &amp; scans illimités</b></span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span><b>3 points de vente</b>, puis <span id="pdv-pro">19€/mois</span> chacun</span></li>
-          <li><svg class="icon"><use href="#i-check"/></svg><span>Campagnes e-mail vers votre fichier client</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span>Campagnes e‑mail vers votre fichier client</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Statistiques avancées &amp; prédictives</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Mode caisse + multi-serveurs (équipe)</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span>Export fichier clients (RGPD)</span></li>
@@ -1202,9 +589,9 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
 </section>
 
 <!-- ════════ FAQ ════════ -->
-<section id="faq" aria-labelledby="faq-title" style="padding-top:80px;">
-  <div class="wrap">
-    <div class="sec-head center rv">
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grille">
+    <div class="sec-head rv">
       <div class="eyebrow">FAQ</div>
       <h2 id="faq-title">Les questions qu'on nous pose</h2>
       <p>Tout le reste, on y répond sur le chat — 7j/7 pour les clients Pro.</p>
@@ -1246,6 +633,8 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
 <section class="final" aria-labelledby="final-title">
   <div class="wrap">
     <div class="final-card rv">
+      <canvas class="ruban" data-ruban="noeud" data-nuit data-ombre data-largeur=".19" data-ancre="#noeud" aria-hidden="true"></canvas>
+      <div class="final-noeud" id="noeud" aria-hidden="true"></div>
       <h2 id="final-title">La fidélité n'est plus réservée aux grandes enseignes.</h2>
       <p>Lancez votre programme de fidélité aujourd'hui et donnez à vos clients une vraie raison de revenir.</p>
       <div class="final-ctas">
@@ -1264,12 +653,12 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="img/logo.png" alt="KEEPO">
+        <div class="foot-marque"><img src="img/logo.png" alt="" width="46" height="46" loading="lazy">KEEPO</div>
         <p>Le programme de fidélité des commerces indépendants. Simple, beau, automatique.</p>
         <div class="foot-badges">
-          <span><svg class="icon" style="vertical-align:-2px;margin-right:4px"><use href="#i-fr"/></svg>Conçu en France</span>
-          <span><svg class="icon" style="vertical-align:-2px;margin-right:4px"><use href="#i-lock"/></svg>RGPD</span>
-          <span><svg class="icon" style="vertical-align:-2px;margin-right:4px"><use href="#i-card"/></svg>Paiement Stripe</span>
+          <span><svg class="icon"><use href="#i-fr"/></svg>Conçu en France</span>
+          <span><svg class="icon"><use href="#i-lock"/></svg>RGPD</span>
+          <span><svg class="icon"><use href="#i-card"/></svg>Paiement Stripe</span>
         </div>
       </div>
       <div class="foot-col">
@@ -1555,9 +944,9 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
   document.addEventListener('visibilitychange', function () { awake = !document.hidden; });
   (function animate(now) {
     requestAnimationFrame(animate);
-    if (!awake || now - last < 70) return;
+    if (!awake || now - last < 240) return;
     last = now;
-    phase += 0.0016;
+    phase += 0.005;
     draw();
   })(0);
 
@@ -1620,12 +1009,12 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
 
   // Compteurs
   function countUp(el) {
-    var m = el.textContent.trim().match(/^([^\d]*)([\d\s.,]+)(.*)$/);
+    var m = el.textContent.trim().match(/^([^\d]*)(\d[\d.,]*)(.*)$/);
     if (!m) return;
     var pre = m[1], suf = m[3];
     var target = parseFloat(m[2].replace(/\s/g, '').replace(',', '.'));
     if (!isFinite(target) || target === 0) return;
-    var dec = /[.,]/.test(m[2]) ? 1 : 0, t0 = performance.now(), dur = 1300;
+    var dec = (m[2].split(/[.,]/)[1] || '').length, t0 = performance.now(), dur = 1300;
     (function tick(now) {
       var p = Math.min((now - t0) / dur, 1);
       var v = (target * (1 - Math.pow(1 - p, 3))).toFixed(dec);
@@ -1650,8 +1039,8 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
     });
     visual.addEventListener('mousemove', function (ev) {
       var r = visual.getBoundingClientRect();
-      ty = ((ev.clientX - r.left) / r.width - 0.5) * 18;
-      tx = -((ev.clientY - r.top) / r.height - 0.5) * 12;
+      ty = ((ev.clientX - r.left) / r.width - 0.5) * 5;
+      tx = -((ev.clientY - r.top) / r.height - 0.5) * 4;
     });
   }
   var layers = [];
@@ -1676,7 +1065,7 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
     }
     if (phone && tilting) {
       cx += (tx - cx) * 0.1; cy += (ty - cy) * 0.1;
-      phone.style.transform = 'rotateX(' + cx.toFixed(2) + 'deg) rotateY(' + cy.toFixed(2) + 'deg)';
+      phone.style.transform = 'perspective(1400px) rotateX(' + cx.toFixed(2) + 'deg) rotateY(' + cy.toFixed(2) + 'deg)';
     }
     requestAnimationFrame(frame);
   })();
@@ -1686,6 +1075,43 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
   if (row && !row.dataset.cloned) { row.dataset.cloned = '1'; row.innerHTML += row.innerHTML; }
 })();
 
+</script>
+<script src="js/keepo-ruban.js?v=1" defer></script>
+<script>
+/* Le téléphone du héro rejoue un passage en caisse : le code est lu, les
+   points tombent, la récompense se débloque. Décor seulement. */
+(function () {
+  var v = document.querySelector('.hero-visual'), pts = document.getElementById('tel-pts');
+  if (!v || !pts || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var visible = true, minutes = [];
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(v);
+  function compter(de, a) {
+    var t0 = performance.now();
+    (function pas(n) {
+      var p = Math.min((n - t0) / 900, 1);
+      pts.textContent = Math.round(de + (a - de) * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(pas);
+    })(t0);
+  }
+  function passage() {
+    if (!visible || document.hidden) return;
+    minutes.forEach(clearTimeout);
+    v.classList.add('scan');
+    minutes = [
+      setTimeout(function () { v.classList.remove('scan'); v.classList.add('passe'); compter(340, 400); }, 1150),
+      setTimeout(function () { v.classList.remove('passe'); compter(400, 340); }, 6200)
+    ];
+  }
+  setTimeout(passage, 1600);
+  setInterval(passage, 8600);
+})();
+/* Le QR qui relie les deux cartes suit leur jointure, même empilées sur un téléphone. */
+(function () {
+  var duo = document.querySelector('.cq-duo'), un = duo && duo.querySelector('.cq-carte');
+  if (!un) return;
+  function caler() { duo.style.setProperty('--milieu', (un.offsetTop + un.offsetHeight + 6) + 'px'); }
+  caler(); window.addEventListener('resize', caler); window.addEventListener('load', caler);
+})();
 </script>
 <!-- Mini-page d'accueil — le commentaire detaille est dans le bloc de style -->
 <style>
@@ -1811,7 +1237,7 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
 
   .kp-marque{
     font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
-    font-size:11px; font-weight:700; letter-spacing:2.6px; text-transform:uppercase;
+    font-size:15px; font-weight:700; letter-spacing:-.01em;
     color:#0E8F99; margin:0 0 13px;
   }
   .kp-titre{
@@ -1840,13 +1266,13 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
     background:linear-gradient(100deg,#5B3AA0,#0E8F99);
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
-  .kp-prix span{ font-size:13.5px; color:#6b697c }
+  .kp-prix span{ font-size:15px; color:#5f5d70 }
 
   .kp-bouton{
     position:relative; display:block; width:100%; box-sizing:border-box;
     padding:clamp(15px, 1.7vmin, 20px) 20px; border:none;
-    border-radius:clamp(12px, 1.6vmin, 16px);
-    background:linear-gradient(135deg,#5B3AA0,#16B8C4);
+    border-radius:999px;
+    background:linear-gradient(135deg,#5A32A0,#3F63A4 52%,#1FA5A8);
     color:#fff; font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
     font-size:clamp(16px, .7vmin + 14px, 19px); font-weight:800; letter-spacing:-.2px;
     cursor:pointer; box-shadow:0 12px 28px -10px rgba(91,58,160,.75);
@@ -1857,7 +1283,7 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
   .kp-bouton:focus-visible{ outline:2px solid #5B3AA0; outline-offset:3px }
   .kp-second{
     display:block; text-align:center; margin:13px 0 0;
-    font-size:13.5px; color:#6b697c; text-decoration:none;
+    font-size:15px; color:#5f5d70; text-decoration:none;
   }
   .kp-second u{ color:#0E8F99; text-underline-offset:3px }
   .kp-second:hover u{ color:#12111a }
@@ -1886,6 +1312,23 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
     to  { transform:translate3d(8%,6%,0) scale(1.14) }
   }
 
+  /* Grand écran : le texte à gauche, l'objet à droite. En colonne, la
+     fenêtre laissait deux tiers de vide autour d'un texte étroit. */
+  @media (min-width:960px) and (min-height:560px){
+    .kp-accueil{ align-items:center; justify-content:center }
+    .kp-carte{ flex-direction:row-reverse; flex:0 1 1180px; height:min(100%, 680px) }
+    .kp-carte::before{ background:
+      radial-gradient(70% 90% at 104% 4%, rgba(47,194,197,.80) 0%, rgba(47,194,197,0) 74%),
+      radial-gradient(64% 96% at 96% 104%, rgba(91,58,160,.86) 0%, rgba(91,58,160,0) 78%),
+      radial-gradient(40% 70% at 66% 50%, rgba(123,91,214,.20) 0%, rgba(123,91,214,0) 80%) }
+    .kp-scene{ flex:1 1 52%; min-height:0 }
+    .kp-fid{ font-size:clamp(20px, 1.9vw, 27px) }
+    .kp-corps{ flex:1 1 48%; padding:44px 20px 44px 64px }
+    .kp-interieur{ max-width:460px; margin:0 }
+    .kp-titre{ font-size:clamp(38px, 3.7vw, 52px); letter-spacing:-.045em; line-height:1.03; font-weight:600; margin-bottom:20px }
+    .kp-texte{ font-size:17.5px; margin-bottom:26px }
+    .kp-second{ text-align:left }
+  }
   /* Le mouvement n'est pas une information : qui en a demandé moins voit
      la même scène, posée d'emblée. */
   @media (prefers-reduced-motion:reduce){
@@ -2046,6 +1489,6 @@ html.motion section.sec-in::before{transform:translateX(-50%) scaleX(1)}
     .catch(function () {});
 })();
 </script>
-<script src="js/keepo-assistant.js" defer></script>
+<script src="js/keepo-assistant.js?v=2" defer></script>
 </body>
 </html>

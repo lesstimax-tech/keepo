@@ -50,8 +50,10 @@
         }
     </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/portes.css?v=1">
 </head>
-<body style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; position: relative;">
+<body class="porte porte-validation" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; position: relative;">
+    <canvas class="ruban" data-ruban="vague" data-largeur=".13" data-echelle="1.1"></canvas>
 
     <div class="cyber-grid" style="display: block;"></div>
     <div class="blob blob-1"></div>
@@ -126,6 +128,7 @@
             }
         }
     </script>
-<script src="js/keepo-assistant.js" defer></script>
+<script src="js/keepo-assistant.js?v=2" defer></script>
+<script src="/js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>

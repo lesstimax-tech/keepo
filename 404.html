@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page introuvable — KEEPO</title>
     <link rel="icon" type="image/png" href="/favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -50,10 +50,12 @@
     </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="/js/keepo-mesure.js" defer></script>
+<link rel="stylesheet" href="/css/portes.css?v=1">
 </head>
-<body>
+<body class="porte porte-404">
+<canvas class="ruban" data-ruban="anse" data-nuit data-ombre data-largeur=".20" data-ancre="#zero" data-echelle=".92"></canvas>
     <div>
-        <div class="err-num">404</div>
+        <div class="err-num">4<span id="zero">0</span>4</div>
         <h1>Cette page n'existe pas</h1>
         <p>Le lien que vous avez suivi est cassé ou la page a été déplacée. Pas de panique, vous pouvez revenir à l'accueil.</p>
         <div class="actions">
@@ -61,6 +63,7 @@
             <a href="/dashboard-commercant" class="ghost">Dashboard</a>
         </div>
     </div>
-<script src="js/keepo-assistant.js" defer></script>
+<script src="js/keepo-assistant.js?v=2" defer></script>
+<script src="/js/keepo-ruban.js?v=1" defer></script>
 </body>
 </html>
